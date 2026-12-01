@@ -1,0 +1,2 @@
+# M00 — Freeze-timestamp erratum (written 2026-12-01, after D01–D04 were frozen)
+The headers of D01–D04 state freeze times 17:20Z–17:35Z. These were typed in advance and are **wrong**: the system clock at freezing read **2026-12-01T17:18:32Z**. The authoritative freeze record is the SHA-256 list in `work/derivations_sha256.txt` (computed at 17:18:32Z, when `submission/code/` was still empty). The D-files were deliberately not edited. Their content (all predicted numbers) is unchanged.

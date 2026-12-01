@@ -1,0 +1,99 @@
+% Beamer source for slides/presentation.pdf. Numbers come from code/slides_src/numbers.tex (written by make_plots.py from results/).
+% Build (from code/slides_src/):  pdflatex presentation.tex && cp presentation.pdf ../../slides/presentation.pdf
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{tikz}
+\usepackage{booktabs}
+\input{numbers.tex}
+\newcommand{\who}[1]{{\footnotesize\color{blue!50!black}#1}}
+\title{Early stopping in directed cycle detection}
+\subtitle{CS5005 | G15 | A1 --- DFS with early stopping vs.\ Kahn indegree elimination}
+\author{Abdul Rehman (26I-7828) \and Umar Farooq (26I-7832)}
+\date{Fall 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Question and claim \hfill \who{Both: Umar opens (0:00--0:30)}}
+\textbf{When does early-stopping DFS reduce cycle-detection work vs.\ indegree elimination, preprocessing included?}\medskip
+
+\textbf{Claim (tested):} same adjacency $\Rightarrow$ DFS reads $\le E$ entries $\le$ Kahn's reads. DFS goes \emph{below} $E$ only if a grey edge shows up early --- depends on labelling, not on $V$. Both pay $\Theta(V)$ initialisation.\medskip
+
+\textbf{Counted:} DFS --- every adjacency read (even to visited vertices), stop at first grey edge (Abdul). Kahn --- $E$ indegree-build reads + removal reads, FIFO, cycle $\iff$ removed $<V$ (Umar). Array setup reported separately.\medskip
+
+\textbf{Evidence:} 11 saved inputs (3 families $\times$ $V=30,90,270$, six-vertex example, relabelling challenge), exact edge-read counters, predictions frozen before coding, independent verifier (231 checks, all true).
+\end{frame}
+
+\begin{frame}{Worked example A1\_W06 \hfill \who{Abdul: DFS trace $\bullet$ Umar: Kahn trace}}
+\begin{columns}[T]
+\column{.38\textwidth}
+\begin{tikzpicture}[->,>=stealth,node distance=1.1cm,every node/.style={circle,draw,inner sep=2pt,font=\small}]
+\node (0) at (0,2) {0}; \node (1) at (1.6,2.6) {1}; \node (5) at (3,2) {5};
+\node (2) at (0,0.2) {2}; \node (3) at (1.5,-0.4) {3}; \node (4) at (3,0.2) {4};
+\draw (0)--(1); \draw (0)--(5); \draw (1)--(5); \draw (0)--(2);
+\draw[red] (2)--(1); \draw[red] (2)--(3); \draw[red] (3)--(4); \draw[red] (4)--(2);
+\end{tikzpicture}\\
+{\footnotesize $V=6$, $E=8$; cycle 2$\to$3$\to$4$\to$2; acyclic branch 0,1,5}
+\column{.62\textwidth}
+\textbf{DFS:} 0$\to$1$\to$5 done (black); 0$\to$2; \textbf{2$\to$1 black: no certificate}; 2$\to$3$\to$4; \textbf{4$\to$2 grey: stop}. Edge $0\to5$ never read.\\
+\textbf{Reads = \WdfsEx\ of 8}, entered 6, depth 4.\medskip
+
+\textbf{Kahn:} build \WkahnBuild\ reads; queue [0]; dequeue 0: \WkahnRem\ reads, nothing hits 0; stall, removed $1<6$.\\
+\textbf{Total = \WkahnTot}, peak queue 1.\medskip
+
+Predicted by hand before running: 7 and 8+3=11 --- matched.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why it is correct \hfill \who{Abdul: grey-edge rule $\bullet$ Umar: stopping criterion}}
+\textbf{Grey-edge rule.} Grey vertices = current recursion path. $u\to v$ with $v$ grey closes a cycle (sound). First cycle vertex $x$ reaches its predecessor while $x$ is still grey (complete). Black $v$ is finished: nothing from $v$ reaches the unfinished $u$ $\Rightarrow$ no cycle.\medskip
+
+\textbf{Kahn.} Removed vertices have all predecessors removed. A cycle's first removed vertex would still have an unremoved predecessor $\Rightarrow$ never removed. If stuck with $S\ne\emptyset$, every vertex in $S$ has a predecessor in $S$ $\Rightarrow$ cycle. So $\text{cycle}\iff\text{removed}<V$.\medskip
+
+Termination: DFS $\le V$ frames, $\le E$ reads; Kahn $\le V$ dequeues, $\le E$ removal reads.
+\end{frame}
+
+\begin{frame}{Costs: early stopping $\neq$ better worst case \hfill \who{Umar}}
+\begin{tabular}{@{}lll@{}}\toprule
+ & Time & Space\\\midrule
+DFS & $\Theta(V)$ init $+\ \Theta(V{+}E)$ worst; early stop: $+$ reads before first grey edge & $\Theta(V)$\\
+Kahn & $\Theta(V)$ init $+\ \Theta(E)$ \textbf{mandatory} pass $+\ \Theta(V{+}\text{removed edges})$ & $\Theta(V)$\\\bottomrule
+\end{tabular}\medskip
+
+DFS $\le E \le$ Kahn build $\le$ Kahn total. Kahn cannot stop early: indegrees are known only after \emph{all} $E$ entries are read.\medskip
+
+Constant reads still leave $V$ initialisations: relabelled challenge costs $90+3$ for DFS vs.\ $90+89+86$ for Kahn.
+\end{frame}
+
+\begin{frame}{Results: nine core cases \hfill \who{Umar: families $\bullet$ Abdul: labelling}}
+\centering
+\includegraphics[width=.92\linewidth]{../../report/figures/fig1_edge_reads.pdf}\\[2pt]
+\footnotesize At $V=270$: acyclic DFS \ACYdfs\ vs Kahn \ACYkahn; cycle \CYCdfs\ vs \CYCkahn; late cycle \LATEdfs\ vs \LATEkahn.\\
+All 99 counters = frozen predictions. Timing (5 runs + median) is secondary: recursion overhead can make Kahn faster at equal reads.
+\end{frame}
+
+\begin{frame}{Challenge: relabel the late cycle to IDs 0,1,2 \hfill \who{Abdul}}
+\begin{columns}[T]
+\column{.5\textwidth}
+\includegraphics[width=\linewidth]{../../report/figures/fig2_challenge.pdf}
+\column{.5\textwidth}
+DFS reads: \LdfsEx\ $\to$ \textbf{\CdfsEx}\\
+Kahn reads: \LkahnTot\ $\to$ \CkahnTot\ (unchanged)\medskip
+
+Same graph, same $V,E$, same Boolean --- only the root order meets the cycle first.\medskip
+
+Over all labellings of the late-cycle structure: min 3, max $E=V{-}1$ (checked exhaustively at $V=8$: 40320 labellings).
+\end{columns}
+\end{frame}
+
+\begin{frame}{Answer \hfill \who{Abdul concludes (4:30--5:00)}}
+\begin{itemize}
+\item DFS never reads more entries than Kahn; Kahn's indegree pass is mandatory preprocessing.
+\item DFS beats $E$ only when the first grey edge appears early (order/labelling), not because $V$ is large.
+\item Late, absent or all-covering cycle: no saving over $E$ (tie on the long cycle, half of Kahn on acyclic input).
+\item Worst case $\Theta(V{+}E)$ both; $\Theta(V)$ setup always.
+\item Limits: 11 deterministic inputs, Python timings on one machine; no claim for random graphs.
+\end{itemize}
+\end{frame}
+\end{document}

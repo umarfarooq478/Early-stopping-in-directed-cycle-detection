@@ -1,0 +1,78 @@
+{
+ "V": 8,
+ "E": 7,
+ "labellings": 40320,
+ "dfs_min": 3,
+ "dfs_max": 7,
+ "dfs_values_attained": [
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "all_values_3_to_E_attained": true,
+ "formula_3_plus_(V-4-k*)_matches_every_labelling": true,
+ "fraction_with_dfs_reads_equal_E": 0.25,
+ "fraction_path_head_below_all_cycle_ids": 0.25,
+ "fraction_vertex0_on_cycle": 0.375,
+ "kahn_total_edge_reads_values": {
+  "11": 40320
+ },
+ "kahn_peak_queue_values": {
+  "1": 40320
+ },
+ "example_permutation_per_value": {
+  "3": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   0,
+   6,
+   7
+  ],
+  "4": [
+   2,
+   3,
+   4,
+   0,
+   5,
+   1,
+   6,
+   7
+  ],
+  "5": [
+   2,
+   3,
+   0,
+   4,
+   5,
+   1,
+   6,
+   7
+  ],
+  "6": [
+   2,
+   0,
+   3,
+   4,
+   5,
+   1,
+   6,
+   7
+  ],
+  "7": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "example_note": "perm[s] = ID assigned to structure vertex s; s=0..4 path p0..p4, s=5..7 cycle c0..c2"
+}

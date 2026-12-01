@@ -1,0 +1,43 @@
+{
+ "case_id": "A1_CHAL_LATE_090_RELAB",
+ "method": "dfs",
+ "input_file": "data/A1_CHAL_LATE_090_RELAB.json",
+ "V": 90,
+ "E": 89,
+ "cycle": true,
+ "instrumented_run_matches_counter_run": true,
+ "counters": {
+  "cycle": 1,
+  "edge_examinations": 3,
+  "vertices_entered": 3,
+  "peak_recursion_depth": 3,
+  "state_init_entries": 90
+ },
+ "units": {
+  "cycle": "bool",
+  "edge_examinations": "edges",
+  "vertices_entered": "vertices",
+  "peak_recursion_depth": "frames",
+  "state_init_entries": "entries"
+ },
+ "time_ns": {
+  "repeats": [
+   1802,
+   1100,
+   1041,
+   1059,
+   949
+  ],
+  "median": 1059,
+  "unit": "ns"
+ },
+ "certificate_edge": [
+  2,
+  0
+ ],
+ "entry_order": [
+  0,
+  1,
+  2
+ ]
+}

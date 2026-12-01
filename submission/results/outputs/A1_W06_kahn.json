@@ -1,0 +1,41 @@
+{
+ "case_id": "A1_W06",
+ "method": "kahn",
+ "input_file": "data/A1_W06.json",
+ "V": 6,
+ "E": 8,
+ "cycle": true,
+ "instrumented_run_matches_counter_run": true,
+ "counters": {
+  "cycle": 1,
+  "indegree_build_edge_reads": 8,
+  "removal_edge_reads": 3,
+  "total_edge_reads": 11,
+  "vertices_removed": 1,
+  "peak_queue_length": 1,
+  "state_init_entries": 6
+ },
+ "units": {
+  "cycle": "bool",
+  "indegree_build_edge_reads": "edges",
+  "removal_edge_reads": "edges",
+  "total_edge_reads": "edges",
+  "vertices_removed": "vertices",
+  "peak_queue_length": "vertices",
+  "state_init_entries": "entries"
+ },
+ "time_ns": {
+  "repeats": [
+   4705,
+   2048,
+   1666,
+   1649,
+   1396
+  ],
+  "median": 1666,
+  "unit": "ns"
+ },
+ "removal_order": [
+  0
+ ]
+}

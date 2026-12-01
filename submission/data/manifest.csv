@@ -1,0 +1,12 @@
+case_id,family,size_or_setting,input_file,parameters,seed
+A1_ACY_030,acyclic_chain,V=30,data/A1_ACY_030.json,V=30;E=57;role=core;settings=data/generation_settings.json,
+A1_ACY_090,acyclic_chain,V=90,data/A1_ACY_090.json,V=90;E=177;role=core;settings=data/generation_settings.json,
+A1_ACY_270,acyclic_chain,V=270,data/A1_ACY_270.json,V=270;E=537;role=core;settings=data/generation_settings.json,
+A1_CYC_030,one_long_cycle,V=30,data/A1_CYC_030.json,V=30;E=30;role=core;settings=data/generation_settings.json,
+A1_CYC_090,one_long_cycle,V=90,data/A1_CYC_090.json,V=90;E=90;role=core;settings=data/generation_settings.json,
+A1_CYC_270,one_long_cycle,V=270,data/A1_CYC_270.json,V=270;E=270;role=core;settings=data/generation_settings.json,
+A1_LATE_030,late_small_cycle,V=30,data/A1_LATE_030.json,V=30;E=29;role=core;settings=data/generation_settings.json,
+A1_LATE_090,late_small_cycle,V=90,data/A1_LATE_090.json,V=90;E=89;role=core;settings=data/generation_settings.json,
+A1_LATE_270,late_small_cycle,V=270,data/A1_LATE_270.json,V=270;E=269;role=core;settings=data/generation_settings.json,
+A1_W06,worked_example,V=6,data/A1_W06.json,V=6;E=8;role=worked example;settings=data/generation_settings.json,
+A1_CHAL_LATE_090_RELAB,challenge_relabelled,V=90,data/A1_CHAL_LATE_090_RELAB.json,V=90;E=89;role=challenge;settings=data/generation_settings.json,

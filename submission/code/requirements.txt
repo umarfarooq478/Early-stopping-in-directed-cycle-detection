@@ -1,0 +1,1 @@
+matplotlib==3.11.2   # only code/make_plots.py needs it; all algorithms use the Python standard library

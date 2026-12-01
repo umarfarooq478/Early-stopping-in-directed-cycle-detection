@@ -1,0 +1,8 @@
+event,V,cycle,indegree,indegree_after,indegree_before,queue,reads,removal_reads,removed,u,v,why
+indegrees_built,,,"[0, 2, 2, 1, 1, 2]",,,,8,,,,,
+enqueue,,,,,,[0],,,,,0,initial zero indegree
+dequeue,,,,,,[],,,,,0,
+decrement,,,,1,2,,,1,,0,1,
+decrement,,,,1,2,,,2,,0,2,
+decrement,,,,1,2,,,3,,0,5,
+done,6,True,"[0, 1, 1, 1, 1, 1]",,,,,,1,,,

@@ -1,0 +1,16 @@
+event,colours,depth,examinations,target,type,u,v
+enter,GWWWWW,1,,,,,0
+edge,GWWWWW,,1,white,tree,0,1
+enter,GGWWWW,2,,,,,1
+edge,GGWWWW,,2,white,tree,1,5
+enter,GGWWWG,3,,,,,5
+finish,GGWWWB,3,,,,,5
+finish,GBWWWB,2,,,,,1
+edge,GBWWWB,,3,white,tree,0,2
+enter,GBGWWB,2,,,,,2
+edge,GBGWWB,,4,black,forward/cross (not a certificate),2,1
+edge,GBGWWB,,5,white,tree,2,3
+enter,GBGGWB,3,,,,,3
+edge,GBGGWB,,6,white,tree,3,4
+enter,GBGGGB,4,,,,,4
+edge,GBGGGB,,7,grey,back (CERTIFICATE),4,2

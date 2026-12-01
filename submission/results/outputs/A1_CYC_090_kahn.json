@@ -1,0 +1,39 @@
+{
+ "case_id": "A1_CYC_090",
+ "method": "kahn",
+ "input_file": "data/A1_CYC_090.json",
+ "V": 90,
+ "E": 90,
+ "cycle": true,
+ "instrumented_run_matches_counter_run": true,
+ "counters": {
+  "cycle": 1,
+  "indegree_build_edge_reads": 90,
+  "removal_edge_reads": 0,
+  "total_edge_reads": 90,
+  "vertices_removed": 0,
+  "peak_queue_length": 0,
+  "state_init_entries": 90
+ },
+ "units": {
+  "cycle": "bool",
+  "indegree_build_edge_reads": "edges",
+  "removal_edge_reads": "edges",
+  "total_edge_reads": "edges",
+  "vertices_removed": "vertices",
+  "peak_queue_length": "vertices",
+  "state_init_entries": "entries"
+ },
+ "time_ns": {
+  "repeats": [
+   9507,
+   7709,
+   7569,
+   7416,
+   7481
+  ],
+  "median": 7569,
+  "unit": "ns"
+ },
+ "removal_order": []
+}

@@ -1,0 +1,293 @@
+% CS5005 Advanced Analysis of Algorithms, Fall 2026
+% Standard group report template Revision 3. Compile with pdfLaTeX.
+% Replace every guidance paragraph and placeholder. Keep section order and layout.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{seqsplit}
+\let\OriginalSection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\OriginalSection}
+\let\OriginalSubsection\subsection
+\renewcommand{\subsection}{\Needspace{9\baselineskip}\OriginalSubsection}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{leftmargin=*,nosep}
+\setlist[enumerate]{leftmargin=*,nosep}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CS5005 Group Project}
+\fancyhead[R]{\small \GroupID\quad \InvestigationID}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% EDIT THESE FIELDS. Use IDs assigned by the instructor.
+\newcommand{\GroupID}{G15}
+\newcommand{\InvestigationID}{A1}
+\newcommand{\InvestigationTitle}{Early stopping in directed cycle detection}
+\newcommand{\StudentOneName}{Abdul Rehman}
+\newcommand{\StudentOneRoll}{26I-7828}
+\newcommand{\StudentTwoName}{Umar Farooq}
+\newcommand{\StudentTwoRoll}{26I-7832}
+\newcommand{\MethodA}{Early-stopping DFS}
+\newcommand{\MethodB}{Kahn elimination}
+\newcommand{\Cmd}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Path}[1]{\texttt{\expandafter\seqsplit\expandafter{\detokenize{#1}}}}
+\begin{document}
+
+{\Large\bfseries \InvestigationTitle\par}
+\vspace{4pt}
+{\bfseries CS5005 Advanced Analysis of Algorithms\par}
+{MS Group Project Report\quad Fall 2026\par}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\textbf{Group} & \GroupID & \textbf{Investigation:} \InvestigationID\\
+\textbf{Student 1} & \StudentOneName & \texttt{\StudentOneRoll}\\
+\textbf{Student 2} & \StudentTwoName & \texttt{\StudentTwoRoll}\\
+\end{tabularx}
+
+\section{Summary and question}
+\textbf{Assigned question:} When does early-stopping DFS reduce cycle-detection work compared with indegree elimination, after preprocessing is included?
+
+\textbf{Claim (tested, not assumed):} On identical adjacency lists, \MethodA{} never reads more adjacency entries than \MethodB{}: DFS reads $\le E$ entries (each at most once), whereas Kahn must read all $E$ entries to build indegrees and then every entry of each removed vertex ($\ge E$). DFS reads strictly fewer than $E$ only if a grey edge appears before all entries were read, which depends on root/neighbour order (labelling), not on $V$. Both pay $\Theta(V)$ state initialisation and are $\Theta(V+E)$ in the worst case.
+
+\textbf{Conditions:} unweighted digraphs without self-loops, ascending adjacency and DFS roots, FIFO queue; cost = adjacency-entry reads plus state entries (Section~6); three families at $V=30,90,270$, one hand-designed six-vertex graph, one relabelling challenge.
+
+\textbf{Main finding and limitation:} all 99 counters of the 11 cases equal hand predictions frozen before coding. DFS reads $E$ on the acyclic chain (Kahn $2E$), ties Kahn on the long cycle ($V$ vs.\ $V$), reads all $E=V{-}1$ entries on the late cycle (Kahn $2V{-}5$), and falls to $3$ reads (Kahn still $175$) when the cycle is relabelled to IDs $0,1,2$. Early stopping helps exactly when the cycle is reached early in the DFS order. Limitation: eleven deterministic inputs and one-machine Python timings support these structural statements, not claims about random graphs.
+
+\section{Problem model and methods}
+\subsection{Inputs outputs and assumptions}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Symbol or field & Meaning and unit & Domain or assumption\\
+\midrule
+$V$, $E$ & vertex count, distinct directed edges (vertices, edges) & IDs $0..V{-}1$; no self-loops/duplicates\\
+\Path{adj} & ascending adjacency lists (\Path{build_directed}) & built once, outside measurement\\
+\Path{cycle} & decision (\Path{bool}) & 1 iff a directed cycle exists\\
+edge read & one outgoing entry read (edges) & counted even if target visited\\
+state init & colour/indegree array of $V$ cells (entries) & in time analysis, not in edge reads\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Compared methods and implementation}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Method & Variant and main decisions & Code ownership and source\\
+\midrule
+\MethodA{} (\Path{dfs}) & Recursive; white/grey/black; roots, neighbours ascending; edge to grey $\Rightarrow$ report and stop \emph{all} work incl.\ the root loop; edge to black is no certificate; counter incremented before the colour test. & \Path{code/dfs_cycle.py}: \Path{dfs_has_cycle}; S1 lead; \cite{sw,clrs}\\
+\MethodB{} (\Path{kahn}) & Pass 1 builds all indegrees ($E$ reads); FIFO seeded with zero-indegree vertices ascending; neighbour enqueued exactly when its indegree hits 0; $\texttt{cycle}=(\text{removed}<V)$. & \Path{code/kahn_cycle.py}: \Path{kahn_has_cycle}; S2 lead; \cite{kahn,sw}\\
+Supplied & adjacency preparation, topological check & \Path{code/graph_io.py}, unmodified \cite{graphio}\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+Counters: DFS \Path{edge_examinations}, \Path{vertices_entered}, \Path{peak_recursion_depth} (live frames, root $=1$); Kahn \Path{indegree_build_edge_reads}, \Path{removal_edge_reads}, \Path{total_edge_reads}, \Path{vertices_removed}, \Path{peak_queue_length} (maximum length after any enqueue; 0 if none). Python 3.13, standard library only (\Path{sys.setrecursionlimit(10000)}; $V\le270$ needs about 275 frames); no library cycle routine, no cycle enumeration.
+
+\section{Worked example and prediction}
+\subsection{A small stated input}
+\textbf{Input \Path{A1_W06}} (own design; $V=6$, $E=8$): $0{\to}1,0{\to}2,0{\to}5,1{\to}5,2{\to}1,2{\to}3,3{\to}4,4{\to}2$. Acyclic branch $\{0,1,5\}$, cycle $2{\to}3{\to}4{\to}2$ with exit edge $2{\to}1$. DFS finishes the acyclic branch first, so $2{\to}1$ meets a \emph{black} vertex (no certificate) and $0{\to}5$ stays unread; Kahn removes only vertex 0 and stalls, because the cycle also blocks $1$ and $5$. Traces: \Path{results/traces/A1_W06_dfs_trace.json}, \Path{results/traces/A1_W06_kahn_trace.json} (and \Path{.csv}).
+
+\small
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Step & \MethodA{} (reads so far) & \MethodB{} (reads so far) & Explanation\\
+\midrule
+1 & enter 0; $0{\to}1$ white (1), enter 1; $1{\to}5$ white (2), enter 5; 5, 1 black & indegrees $[0,2,2,1,1,2]$ (8 build reads) & DFS walks the acyclic branch\\
+2 & $0{\to}2$ white (3), enter 2; $2{\to}1$ \textbf{black} (4): no certificate & queue $[0]$; dequeue 0: $0{\to}1,0{\to}2,0{\to}5$ (3 removal reads), indegrees $1,1,1$ & black edge ignored; nothing freed\\
+3 & $2{\to}3$ (5), $3{\to}4$ (6), $4{\to}2$ \textbf{grey} (7): stop & queue empty; removed $1<6$: cycle & early stop vs.\ mandatory pass\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Manually derived quantitative prediction}
+\textbf{Predicted (frozen before any code, \Path{work/derivations/D01,D02}):} DFS \Path{edge_examinations}$=7$, entered $6$, depth $4$; Kahn build $8$, removal $3$, total $11$, removed $1$, peak queue $1$. Families (edges $E$): acyclic ($2V{-}3$): DFS $2V{-}3$, Kahn $4V{-}6$; long cycle ($V$): DFS $V$, Kahn $V$; late cycle ($V{-}1$): DFS $V{-}1$, Kahn $2V{-}5$; challenge: DFS $3$, Kahn $175$.
+
+\textbf{Connection to the claim:} $7<8=E<11$: DFS lies below $E$ because it stopped early, Kahn above $E$ because of its second pass; $\text{DFS}\le E\le\text{Kahn}$ in miniature.
+
+\section{Correctness and limitations}
+\textbf{Property:} DFS reports iff the graph has a directed cycle; Kahn removes all $V$ vertices iff it is acyclic.
+
+\textbf{Grey-edge rule.} Invariant: grey vertices are exactly the active frames and form a tree path $g_1\to\dots\to g_k$. \emph{Soundness:} an entry $u{=}g_k\to v{=}g_j$ closes the cycle $g_j\to\dots\to g_k\to g_j$, so acyclic graphs never trigger a report. \emph{Completeness:} let $x$ be the first vertex of a cycle $C$ to turn grey. Every successor read along $C$ from a descendant of $x$ is white (entered), grey (certificate) or black; a black one turned black after $x$ was entered, hence is a finished descendant. By induction the predecessor of $x$ on $C$ is reached while $x$ is grey, and its entry to $x$ targets a grey vertex (CLRS Thm.~22.12 \cite{clrs}). \emph{Black is no certificate:} a black $v$ is finished, so no path leads from $v$ to the unfinished $u$ (in \Path{A1_W06}, $\mathrm{reach}(1)=\{1,5\}\not\ni2$; the acyclic family has $V{-}2$ black reads). \emph{Termination:} each vertex turns grey once, each entry is read once.
+
+\textbf{Kahn's stopping criterion.} Invariant: $\mathrm{in}(v)$ counts in-edges from unremoved vertices; a dequeued vertex has all predecessors removed, and each vertex is enqueued at most once. With a cycle, its first removed vertex would still have an unremoved predecessor, so $\text{removed}<V$. If removal stops with unremoved $S\neq\emptyset$, every $v\in S$ has $\mathrm{in}(v)\ge1$, i.e.\ a predecessor in $S$; walking predecessors in finite $S$ repeats a vertex, giving a cycle. Hence $\text{cycle}\iff\text{removed}<V$ \cite{kahn,sw}; the loop makes at most $V$ dequeues and $E$ removal reads.
+
+\textbf{Not established:} the proofs assume the stated rules; experiments confirm these implementations on 11 inputs only (no other graph classes, no iterative DFS, no other language).
+
+\section{Complexity analysis}
+\small
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Method & Preprocessing / state & Main computation & Auxiliary space\\
+\midrule
+\MethodA & colour array $\Theta(V)$ & worst $\Theta(V{+}E)$; early stop: $\Theta(V)+{}$reads before first grey edge & $\Theta(V)$ colours, $\le V$ frames\\
+\MethodB & indegree array $\Theta(V)$ + mandatory pass $\Theta(E)$ & $\Theta(V+\sum_{\text{removed}}\mathrm{outdeg})$; $\Theta(V{+}E)$ on every input & $\Theta(V)$ indegrees, queue $\le V$\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\textbf{Derivation (cost model: one entry read or array-cell write = 1 unit).} DFS enters each vertex once and reads each entry once: $\Theta(V+E)$ worst case (acyclic input, or cycle found last), $\Theta(V)$ space (colours; a chain gives $V$ frames). \emph{Early stopping is an input-dependent saving of the $E$ term, not a better worst-case bound.} Kahn has no early exit: it reads all $E$ entries before any decision, so $\Theta(V+E)$ even when nothing can be removed. With the same adjacency, $\text{DFS}\le E\le\text{Kahn build}\le\text{Kahn total}$; DFS equals Kahn's total iff DFS reads all $E$ entries and Kahn removes no vertex with outgoing entries (e.g.\ the long cycle).
+
+\textbf{Why constant edge reads still leave $V$ initialisations.} DFS writes its $V$-cell colour array before its first read, so the 3-read challenge still costs $V+3=93$ units against Kahn's $V+89+86=265$: the cycle-length reads are constant, the setup is $\Theta(V)$, and Kahn additionally pays the full $E$-sized pass.
+
+\textbf{Late-cycle labelling extremes (S1).} Late-cycle graph: path of $V{-}3$ vertices plus a disjoint 3-cycle, $E=V{-}1$. Entered at any cycle vertex DFS reads exactly 3 entries; entered at path position $k$ it reads $V{-}4{-}k$. With $m$ the smallest cycle ID and $k^\ast$ the first path position holding an ID $<m$: $\text{reads}=3+(V-4-k^\ast)$ if $k^\ast$ exists, else $3$. \textbf{Maximum} $V{-}1=E$ iff the path head has an ID below all cycle IDs (e.g.\ the recipe labelling; order: head first, then the cycle). \textbf{Minimum} $3$ (lower bound: the three cycle entries must be read) whenever vertex 0 is on the cycle, e.g.\ IDs $0,1,2$ (order: cycle first); every value $3..V{-}1$ occurs. Kahn is label-invariant here (removed set = the path): $V{-}1$ build, $V{-}4$ removal reads.
+
+\section{Experimental design}
+\subsection{Input families and completed conditions}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Family & Generation rule (GRAPH\_SPEC A1), sizes & Case IDs\\
+\midrule
+\Path{acyclic_chain} & $i{\to}i{+}1$, $i{\to}i{+}2$ in range; $E=2V{-}3$; $V=30,90,270$ & \Path{A1_ACY_030}, \Path{A1_ACY_090}, \Path{A1_ACY_270}\\
+\Path{one_long_cycle} & $i\to(i{+}1)\bmod V$; $E=V$; $V=30,90,270$ & \Path{A1_CYC_030}, \Path{A1_CYC_090}, \Path{A1_CYC_270}\\
+\Path{late_small_cycle} & chain $0..V{-}4$ and 3-cycle on $V{-}3,V{-}2,V{-}1$; $E=V{-}1$; $V=30,90,270$ & \Path{A1_LATE_030}, \Path{A1_LATE_090}, \Path{A1_LATE_270}\\
+\Path{worked_example} & Section 3; $V=6$, $E=8$; worked example only & \Path{A1_W06}\\
+\Path{challenge_relabelled} & LATE, $V=90$, $V{-}3,V{-}2,V{-}1\to0,1,2$, chain $i\to i{+}3$; separate challenge; $V,E$ unchanged & \Path{A1_CHAL_LATE_090_RELAB}\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+Both methods get the same adjacency object and orders. Inputs: \Path{data/<case_id>.json} with schema \Cmd{{"directed":true,"n":V,"edges":[[u,v],...]}}, listed in \Path{data/manifest.csv} (seed blank: deterministic); generator \Path{code/generate.py}.
+
+\subsection{Measurements controls and execution}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Measurement & Definition and unit & How it is obtained\\
+\midrule
+Edge reads & DFS \Path{edge_examinations}; Kahn build, removal, total (edges) & loop counters, \Path{trace=None} run\\
+State/outcome & \Path{cycle} (bool); entered, removed, peak queue (vertices); depth (frames); \Path{state_init_entries} (entries) & same run\\
+Time (secondary) & \Path{time_ns} (ns): five fresh runs per method and case, plus median & \Path{perf_counter_ns} around one call; includes state/indegree init and counter overhead\\
+Verification & \Path{passed} true/false in \Path{checks.csv} & \Path{code/verify.py}, independent of both methods, outside counters/timing\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\textbf{Environment and reproducibility:} CPython 3.13.18, Linux x86\_64, one machine; no warm-up beyond the earlier counter/trace runs (repeat 1 may be slower). Everything regenerates from the ZIP root with the commands in \Path{README.md}. CSV headers: \Path{data/manifest.csv} \Path{case_id,family,size_or_setting,input_file,parameters,seed}; \Path{results/measurements.csv} \Path{case_id,method,metric,value,unit,repeat}; \Path{results/checks.csv} \Path{case_id,method,check,passed,details}.
+
+\textbf{Controls and limits:} identical saved input and adjacency objects for both methods; counts exact and deterministic, times not (interpreter, timer resolution, recursion cost). No execution limit was hit and there are no extra cases. A supporting enumeration of all $8!=40320$ labellings of the $V=8$ late-cycle structure (\Path{code/labelling_study.py}; not one of the 11 cases) tests Section 5.
+
+\section{Results and discussion}
+\subsection{Measured results and the prediction}
+Table~\ref{tab:res} gives all counters (\Path{results/measurements.csv}, \Path{results/outputs/<case_id>_<method>.json}); the last column says every counter of the case equals its frozen prediction (\Path{results/plot_data/prediction_vs_measured.csv}: 99/99; \Path{results/checks.csv}: all 231 checks true). Reproduce one result: \Cmd{python3 code/reproduce_result.py A1_CHAL_LATE_090_RELAB}.
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Counters per case (edge reads in edges; entered/removed/peak queue in vertices; depth in frames; cyc = \texttt{cycle}). D = \MethodA, K = \MethodB. Last column: equals frozen prediction.}
+\label{tab:res}
+\input{table_results.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_edge_reads.pdf}
+\caption{Edge reads (edges) versus $V$ (vertices), cases \Cmd{A1_ACY_*}, \Cmd{A1_CYC_*}, \Cmd{A1_LATE_*}. Data: \Cmd{results/plot_data/fig1_edge_reads_by_family.csv}; \Cmd{python3 code/make_plots.py}.}
+\label{fig:main-result}
+\end{figure}
+
+\textbf{Interpretation:} (i) Acyclic: no grey edge can exist, so DFS reads all $E$ while Kahn reads $2E$: early stopping is irrelevant, yet the missing second pass halves the reads. (ii) Long cycle: both read $V$; DFS stops only at the last entry and Kahn's pass finds nothing to remove (the tie). (iii) Late cycle: roots ascend, so DFS crosses the chain first and reads all $E=V{-}1$; Kahn $2V{-}5$. A late cycle gives early stopping nothing, however large $V$. \emph{Time (secondary, Table~\ref{tab:time}):} medians follow the read counts on acyclic and late-cycle inputs, but on the long cycle Kahn is faster although reads are equal: DFS pays Python recursion per frame, Kahn's second loop is empty. Reads and time are different quantities; no claim beyond this machine is made.
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Median of five runs of \texttt{time\_ns} in $\mu$s; K/D = Kahn/DFS. Source: \Cmd{results/plot_data/timing_ns.csv} (all repeats in \Cmd{results/measurements.csv}).}
+\label{tab:time}
+\input{table_timing.tex}
+\end{table}
+
+\subsection{Challenge case}
+\textbf{Claim examined:} ``early stopping saves work whenever a cycle exists'' is false as stated: the saving depends on where the cycle sits in the DFS order.
+
+\textbf{Case ID and input:} \Path{A1_CHAL_LATE_090_RELAB} (\Path{data/A1_CHAL_LATE_090_RELAB.json}): \Path{A1_LATE_090} with $87,88,89\to0,1,2$ and chain $i\to i{+}3$; $V=90$, $E=89$ unchanged. Traces: \Path{results/traces/A1_CHAL_LATE_090_RELAB_dfs_trace.json} and \Path{..._kahn_trace.json}.
+
+\textbf{Prediction and observed result:} predicted and observed: DFS $3$ reads, $3$ entered, depth $3$ (certificate edge $2\to0$); Kahn unchanged ($89+86=175$) (Fig.~\ref{fig:chal}). The Boolean is unchanged because relabelling is an isomorphism. On the original labelling DFS read $89$ entries; Kahn's time ratio rose to $18.9$ (Table~\ref{tab:time}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig2_challenge.pdf}
+\caption{Challenge: edge reads (edges) before/after relabelling, $V=90$. Data: \Cmd{results/plot_data/fig2_challenge.csv}.}
+\label{fig:chal}
+\end{figure}
+
+\textbf{Effect on the claim:} it survives only as ``DFS reads $\le E\le$ Kahn always; DFS reads far fewer only if the cycle is reached early''. The exhaustive $V=8$ study agrees with the formula of Section 5: DFS reads take every value $3..7$; the maximum $7=E$ occurs for $1/4$ of 40320 labellings, vertex 0 is on the cycle in $3/8$, and Kahn's total is $11$ for all 40320 (\Path{results/labelling_study_v08_summary.json}).
+
+\subsection{Limitations}
+Deterministic structured inputs only (nothing about random graphs); counts hold for these implementations and counting rules; recursion bounds $V$; timings are one Python build, one machine, five runs, include counter overhead; the theorems ($\text{DFS}\le E\le\text{Kahn}$, the proofs) are derived, not measured.
+
+\section{Conclusion}
+Early-stopping DFS never needs more adjacency reads than indegree elimination in these experiments (and provably not on identical adjacency), and it saves more than that only when the first grey edge arrives before the remaining entries are read: $89$ versus $3$ reads for one graph under two labellings, while Kahn pays $175$ both times. Preprocessing matters because Kahn's $E$-sized indegree pass is mandatory and cannot stop early, whereas DFS's only unavoidable cost is $\Theta(V)$ state initialisation, which Kahn shares. For a late, absent or all-covering cycle DFS gains nothing over $E$ reads (a tie on the long cycle, half of Kahn on acyclic input), and in Python time recursion overhead can make Kahn faster at equal reads. Worst-case time and space are $\Theta(V+E)$ and $\Theta(V)$ for both. This holds for the 11 saved inputs and the derivations, not for random graphs.
+
+% Sections 1--8 end here.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{sw} R.\ Sedgewick and K.\ Wayne, \emph{Algorithms}, 4th ed., Addison-Wesley, 2011, \S4.2 Directed Graphs (cycle detection, topological order). \texttt{https://algs4.cs.princeton.edu/42digraph/}
+\bibitem{clrs} T.\ H.\ Cormen, C.\ E.\ Leiserson, R.\ L.\ Rivest and C.\ Stein, \emph{Introduction to Algorithms}, 4th ed., MIT Press, 2022, ch.\ 22 (Depth-first search, Lemma 22.11 / Theorem 22.12; topological sort).
+\bibitem{kahn} A.\ B.\ Kahn, Topological sorting of large networks, \emph{Communications of the ACM} 5(11):558--562, 1962.
+\bibitem{graphio} CS5005 Fall 2026 course support bundle, \texttt{A1/support/graph\_io.py} and \texttt{GRAPH\_SPEC.md} (supplied, used unmodified).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Individual contributions}
+% TODO-STUDENT-CONFIRM: this appendix was drafted by the AI assistant from the saved files. Each student must verify every statement, correct it to what they personally did, and delete this comment.
+\subsection*{Student 1}
+\textbf{\StudentOneName\quad \texttt{\StudentOneRoll}\quad (Student 1)}
+
+\textbf{Assigned lead responsibilities and individual or joint status:} Implement and instrument DFS cycle detection; derive its small-example edge counts and the minimum/maximum relabelling counts; justify the grey-edge rule (individual lead). Input construction, interpretation and conclusion are joint. % TODO-STUDENT-CONFIRM
+
+\textbf{Actual technical work and any difference from my assigned role:} Planned role as above. Draft of actual work: DFS implementation and counters, frozen DFS predictions, late-cycle min/max derivation and the $V=8$ labelling study. Differences from the plan: to be stated by the student. % TODO-STUDENT-CONFIRM (state what you personally wrote, re-ran or changed; the first draft of the code was AI-generated, see Appendix B)
+
+\textbf{My specific actions on joint work:} generator and \Path{A1_W06} design, experiment runner, plots, report sections 1, 2, 6, 7, 8 as co-author. % TODO-STUDENT-CONFIRM
+
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/dfs_cycle.py}: \Path{dfs_has_cycle}, nested \Path{visit}; \Path{code/labelling_study.py}: \Path{main}; joint: \Path{code/generate.py}: \Path{late_cycle}, \Path{relabel_late}, \Path{W06}; \Path{code/run_experiments.py}: \Path{main}.
+
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (DFS column of the table, prediction $7/6/4$), Section 4 (grey-edge rule), Section 5 (DFS costs, labelling extremes), \Path{results/traces/A1_W06_dfs_trace.json}, \Path{work/derivations/D01,D03,D04}.
+
+\textbf{Result evidence with case IDs, file paths and personal checks:} \Path{A1_W06}, \Path{A1_LATE_090}, \Path{A1_CHAL_LATE_090_RELAB}; \Path{results/outputs/*_dfs.json}, \Path{results/measurements.csv}, \Path{results/checks.csv}; Kahn-code cross-review \Path{work/reviews/S1_reviews_kahn.md}. % TODO-STUDENT-CONFIRM which of these you personally ran and inspected
+
+\textbf{What I personally verified or corrected:} Student 1 to complete after personally hand-tracing \Path{A1_W06} and re-running the checks. % TODO-STUDENT-CONFIRM (hand-trace A1\_W06 yourself; re-run \Cmd{python3 code/reproduce_result.py A1_W06}; note any correction)
+
+\subsection*{Student 2}
+\textbf{\StudentTwoName\quad \texttt{\StudentTwoRoll}\quad (Student 2)}
+
+\textbf{Assigned lead responsibilities and individual or joint status:} Implement and instrument Kahn elimination; derive its two-pass edge counts; justify its stopping criterion; independently check all cycle decisions (individual lead). Joint as for Student 1. % TODO-STUDENT-CONFIRM
+
+\textbf{Actual technical work and any difference from my assigned role:} Draft: Kahn implementation and counters, frozen Kahn predictions, stopping-criterion proof, the independent checker. Differences from the plan: to be stated by the student. % TODO-STUDENT-CONFIRM
+
+\textbf{My specific actions on joint work:} data generation, experiments, plots, report sections 3--5 integration, slides as co-author. % TODO-STUDENT-CONFIRM
+
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/kahn_cycle.py}: \Path{kahn_has_cycle}; \Path{code/verify.py}: \Path{main}, \Path{find_cycle}, \Path{bfs_path}, \Path{reach_sizes}; \Path{code/predictions.py}: \Path{predicted}; joint: \Path{code/make_plots.py}.
+
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (Kahn column, prediction $8/3/11$), Section 4 (stopping criterion), Section 5 (Kahn costs), \Path{results/traces/A1_W06_kahn_trace.json}, \Path{work/derivations/D02,D04}.
+
+\textbf{Result evidence with case IDs, file paths and personal checks:} all 11 cases, \Path{results/checks.csv} (231 rows, all true), \Path{results/outputs/*_kahn.json}; DFS-code cross-review \Path{work/reviews/S2_reviews_dfs.md}. % TODO-STUDENT-CONFIRM
+
+\textbf{What I personally verified or corrected:} Student 2 to complete after personally hand-tracing Kahn on \Path{A1_W06} and re-running the checks. % TODO-STUDENT-CONFIRM (hand-trace Kahn on A1\_W06; re-run \Cmd{python3 code/verify.py}; note any correction)
+
+\section{GenAI and external assistance}
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Member & Tool or source & Affected parts and assistance & Personal verification or adaptation\\
+\midrule
+Student 1 & Claude (Anthropic, via Claude Code), AI-assisted planning, coding, derivations and drafting; course-supplied \Path{graph_io.py} & Most of the code, frozen derivations, report text, slides and study guide were generated by the assistant from the course specification; a separate assistant instance re-derived all predictions independently before seeing ours (\Path{work/reviews/CHECK_R0_independent_derivations.md}). & Student to state personally what was traced, re-run, corrected or rejected.\newline % TODO-STUDENT-CONFIRM
+\\
+Student 2 & Claude (Anthropic, via Claude Code); \Path{graph_io.py} (supplied, unmodified) & As above; the independent verifier and Kahn code were drafted by the assistant. & Student to state personally what was traced, re-run, corrected or rejected.\newline % TODO-STUDENT-CONFIRM
+\\
+\bottomrule
+\end{tabularx}
+External sources for algorithms: Sedgewick \& Wayne, CLRS, Kahn (cited above). No code was copied from external repositories.
+\end{document}

@@ -1,0 +1,3 @@
+case_id,labelling,dfs_edge_examinations_edges,kahn_total_edge_reads_edges,state_init_entries_entries
+A1_LATE_090,original labelling,89,175,90
+A1_CHAL_LATE_090_RELAB,"cycle relabelled to 0,1,2",3,175,90

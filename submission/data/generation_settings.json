@@ -1,0 +1,107 @@
+{
+  "A1_ACY_030": {
+    "family": "acyclic_chain",
+    "V": 30,
+    "E": 57,
+    "role": "core",
+    "expected_cycle": false,
+    "recipe": "edges (i,i+1) 0<=i<V-1 and (i,i+2) 0<=i<V-2",
+    "seed": null
+  },
+  "A1_ACY_090": {
+    "family": "acyclic_chain",
+    "V": 90,
+    "E": 177,
+    "role": "core",
+    "expected_cycle": false,
+    "recipe": "edges (i,i+1) 0<=i<V-1 and (i,i+2) 0<=i<V-2",
+    "seed": null
+  },
+  "A1_ACY_270": {
+    "family": "acyclic_chain",
+    "V": 270,
+    "E": 537,
+    "role": "core",
+    "expected_cycle": false,
+    "recipe": "edges (i,i+1) 0<=i<V-1 and (i,i+2) 0<=i<V-2",
+    "seed": null
+  },
+  "A1_CYC_030": {
+    "family": "one_long_cycle",
+    "V": 30,
+    "E": 30,
+    "role": "core",
+    "expected_cycle": true,
+    "recipe": "edges (i,(i+1) mod V) 0<=i<V",
+    "seed": null
+  },
+  "A1_CYC_090": {
+    "family": "one_long_cycle",
+    "V": 90,
+    "E": 90,
+    "role": "core",
+    "expected_cycle": true,
+    "recipe": "edges (i,(i+1) mod V) 0<=i<V",
+    "seed": null
+  },
+  "A1_CYC_270": {
+    "family": "one_long_cycle",
+    "V": 270,
+    "E": 270,
+    "role": "core",
+    "expected_cycle": true,
+    "recipe": "edges (i,(i+1) mod V) 0<=i<V",
+    "seed": null
+  },
+  "A1_LATE_030": {
+    "family": "late_small_cycle",
+    "V": 30,
+    "E": 29,
+    "role": "core",
+    "expected_cycle": true,
+    "recipe": "chain (i,i+1) 0<=i<V-4 plus 3-cycle (V-3,V-2),(V-2,V-1),(V-1,V-3)",
+    "seed": null
+  },
+  "A1_LATE_090": {
+    "family": "late_small_cycle",
+    "V": 90,
+    "E": 89,
+    "role": "core",
+    "expected_cycle": true,
+    "recipe": "chain (i,i+1) 0<=i<V-4 plus 3-cycle (V-3,V-2),(V-2,V-1),(V-1,V-3)",
+    "seed": null
+  },
+  "A1_LATE_270": {
+    "family": "late_small_cycle",
+    "V": 270,
+    "E": 269,
+    "role": "core",
+    "expected_cycle": true,
+    "recipe": "chain (i,i+1) 0<=i<V-4 plus 3-cycle (V-3,V-2),(V-2,V-1),(V-1,V-3)",
+    "seed": null
+  },
+  "A1_W06": {
+    "family": "worked_example",
+    "V": 6,
+    "E": 8,
+    "role": "worked example",
+    "expected_cycle": true,
+    "recipe": "hand-designed six-vertex graph: acyclic branch {0,1,5} + cycle 2->3->4->2 (decisions.md D4)",
+    "seed": null
+  },
+  "A1_CHAL_LATE_090_RELAB": {
+    "family": "challenge_relabelled",
+    "V": 90,
+    "E": 89,
+    "role": "challenge",
+    "expected_cycle": true,
+    "recipe": "A1_LATE_090 with V-3,V-2,V-1 -> 0,1,2 and chain vertex i -> i+3 on every edge",
+    "seed": null
+  },
+  "_notes": {
+    "generator": "code/generate.py",
+    "deterministic": true,
+    "relabel_mapping_V90": "v -> v-87 for v in {87,88,89}; v -> v+3 for chain v in 0..86",
+    "expected_cycle": "ground truth from construction: ACY acyclic by i<j ordering; CYC and LATE/W06/CHAL contain a known 3-/V-cycle"
+  }
+}

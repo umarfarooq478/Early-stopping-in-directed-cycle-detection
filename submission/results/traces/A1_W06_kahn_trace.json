@@ -1,0 +1,103 @@
+{
+ "case_id": "A1_W06",
+ "method": "kahn",
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "events": [
+  {
+   "event": "indegrees_built",
+   "indegree": [
+    0,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "reads": 8
+  },
+  {
+   "event": "enqueue",
+   "v": 0,
+   "why": "initial zero indegree",
+   "queue": [
+    0
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 0,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 0,
+   "v": 1,
+   "indegree_before": 2,
+   "indegree_after": 1,
+   "removal_reads": 1
+  },
+  {
+   "event": "decrement",
+   "u": 0,
+   "v": 2,
+   "indegree_before": 2,
+   "indegree_after": 1,
+   "removal_reads": 2
+  },
+  {
+   "event": "decrement",
+   "u": 0,
+   "v": 5,
+   "indegree_before": 2,
+   "indegree_after": 1,
+   "removal_reads": 3
+  },
+  {
+   "event": "done",
+   "removed": 1,
+   "V": 6,
+   "cycle": true,
+   "indegree": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+case_id,V,dfs_edge_examinations_edges,kahn_indegree_build_edge_reads_edges,kahn_total_edge_reads_edges,state_init_entries_entries
+A1_ACY_030,30,57,57,114,30
+A1_ACY_090,90,177,177,354,90
+A1_ACY_270,270,537,537,1074,270
+A1_CYC_030,30,30,30,30,30
+A1_CYC_090,90,90,90,90,90
+A1_CYC_270,270,270,270,270,270
+A1_LATE_030,30,29,29,55,30
+A1_LATE_090,90,89,89,175,90
+A1_LATE_270,270,269,269,535,270

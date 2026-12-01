@@ -1,0 +1,151 @@
+{
+ "case_id": "A1_W06",
+ "method": "dfs",
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "events": [
+  {
+   "event": "enter",
+   "v": 0,
+   "depth": 1,
+   "colours": "GWWWWW"
+  },
+  {
+   "event": "edge",
+   "u": 0,
+   "v": 1,
+   "target": "white",
+   "type": "tree",
+   "examinations": 1,
+   "colours": "GWWWWW"
+  },
+  {
+   "event": "enter",
+   "v": 1,
+   "depth": 2,
+   "colours": "GGWWWW"
+  },
+  {
+   "event": "edge",
+   "u": 1,
+   "v": 5,
+   "target": "white",
+   "type": "tree",
+   "examinations": 2,
+   "colours": "GGWWWW"
+  },
+  {
+   "event": "enter",
+   "v": 5,
+   "depth": 3,
+   "colours": "GGWWWG"
+  },
+  {
+   "event": "finish",
+   "v": 5,
+   "depth": 3,
+   "colours": "GGWWWB"
+  },
+  {
+   "event": "finish",
+   "v": 1,
+   "depth": 2,
+   "colours": "GBWWWB"
+  },
+  {
+   "event": "edge",
+   "u": 0,
+   "v": 2,
+   "target": "white",
+   "type": "tree",
+   "examinations": 3,
+   "colours": "GBWWWB"
+  },
+  {
+   "event": "enter",
+   "v": 2,
+   "depth": 2,
+   "colours": "GBGWWB"
+  },
+  {
+   "event": "edge",
+   "u": 2,
+   "v": 1,
+   "target": "black",
+   "type": "forward/cross (not a certificate)",
+   "examinations": 4,
+   "colours": "GBGWWB"
+  },
+  {
+   "event": "edge",
+   "u": 2,
+   "v": 3,
+   "target": "white",
+   "type": "tree",
+   "examinations": 5,
+   "colours": "GBGWWB"
+  },
+  {
+   "event": "enter",
+   "v": 3,
+   "depth": 3,
+   "colours": "GBGGWB"
+  },
+  {
+   "event": "edge",
+   "u": 3,
+   "v": 4,
+   "target": "white",
+   "type": "tree",
+   "examinations": 6,
+   "colours": "GBGGWB"
+  },
+  {
+   "event": "enter",
+   "v": 4,
+   "depth": 4,
+   "colours": "GBGGGB"
+  },
+  {
+   "event": "edge",
+   "u": 4,
+   "v": 2,
+   "target": "grey",
+   "type": "back (CERTIFICATE)",
+   "examinations": 7,
+   "colours": "GBGGGB"
+  }
+ ]
+}

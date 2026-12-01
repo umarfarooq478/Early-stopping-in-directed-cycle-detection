@@ -1,0 +1,46 @@
+{
+ "case_id": "A1_W06",
+ "method": "dfs",
+ "input_file": "data/A1_W06.json",
+ "V": 6,
+ "E": 8,
+ "cycle": true,
+ "instrumented_run_matches_counter_run": true,
+ "counters": {
+  "cycle": 1,
+  "edge_examinations": 7,
+  "vertices_entered": 6,
+  "peak_recursion_depth": 4,
+  "state_init_entries": 6
+ },
+ "units": {
+  "cycle": "bool",
+  "edge_examinations": "edges",
+  "vertices_entered": "vertices",
+  "peak_recursion_depth": "frames",
+  "state_init_entries": "entries"
+ },
+ "time_ns": {
+  "repeats": [
+   2622,
+   1626,
+   1482,
+   1436,
+   1405
+  ],
+  "median": 1482,
+  "unit": "ns"
+ },
+ "certificate_edge": [
+  4,
+  2
+ ],
+ "entry_order": [
+  0,
+  1,
+  5,
+  2,
+  3,
+  4
+ ]
+}

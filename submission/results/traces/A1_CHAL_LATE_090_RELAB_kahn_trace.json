@@ -1,0 +1,2377 @@
+{
+ "case_id": "A1_CHAL_LATE_090_RELAB",
+ "method": "kahn",
+ "edges": [
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   14,
+   15
+  ],
+  [
+   15,
+   16
+  ],
+  [
+   16,
+   17
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   19,
+   20
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   21,
+   22
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   23,
+   24
+  ],
+  [
+   24,
+   25
+  ],
+  [
+   25,
+   26
+  ],
+  [
+   26,
+   27
+  ],
+  [
+   27,
+   28
+  ],
+  [
+   28,
+   29
+  ],
+  [
+   29,
+   30
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   31,
+   32
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   33,
+   34
+  ],
+  [
+   34,
+   35
+  ],
+  [
+   35,
+   36
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   37,
+   38
+  ],
+  [
+   38,
+   39
+  ],
+  [
+   39,
+   40
+  ],
+  [
+   40,
+   41
+  ],
+  [
+   41,
+   42
+  ],
+  [
+   42,
+   43
+  ],
+  [
+   43,
+   44
+  ],
+  [
+   44,
+   45
+  ],
+  [
+   45,
+   46
+  ],
+  [
+   46,
+   47
+  ],
+  [
+   47,
+   48
+  ],
+  [
+   48,
+   49
+  ],
+  [
+   49,
+   50
+  ],
+  [
+   50,
+   51
+  ],
+  [
+   51,
+   52
+  ],
+  [
+   52,
+   53
+  ],
+  [
+   53,
+   54
+  ],
+  [
+   54,
+   55
+  ],
+  [
+   55,
+   56
+  ],
+  [
+   56,
+   57
+  ],
+  [
+   57,
+   58
+  ],
+  [
+   58,
+   59
+  ],
+  [
+   59,
+   60
+  ],
+  [
+   60,
+   61
+  ],
+  [
+   61,
+   62
+  ],
+  [
+   62,
+   63
+  ],
+  [
+   63,
+   64
+  ],
+  [
+   64,
+   65
+  ],
+  [
+   65,
+   66
+  ],
+  [
+   66,
+   67
+  ],
+  [
+   67,
+   68
+  ],
+  [
+   68,
+   69
+  ],
+  [
+   69,
+   70
+  ],
+  [
+   70,
+   71
+  ],
+  [
+   71,
+   72
+  ],
+  [
+   72,
+   73
+  ],
+  [
+   73,
+   74
+  ],
+  [
+   74,
+   75
+  ],
+  [
+   75,
+   76
+  ],
+  [
+   76,
+   77
+  ],
+  [
+   77,
+   78
+  ],
+  [
+   78,
+   79
+  ],
+  [
+   79,
+   80
+  ],
+  [
+   80,
+   81
+  ],
+  [
+   81,
+   82
+  ],
+  [
+   82,
+   83
+  ],
+  [
+   83,
+   84
+  ],
+  [
+   84,
+   85
+  ],
+  [
+   85,
+   86
+  ],
+  [
+   86,
+   87
+  ],
+  [
+   87,
+   88
+  ],
+  [
+   88,
+   89
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   0
+  ]
+ ],
+ "events": [
+  {
+   "event": "indegrees_built",
+   "indegree": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "reads": 89
+  },
+  {
+   "event": "enqueue",
+   "v": 3,
+   "why": "initial zero indegree",
+   "queue": [
+    3
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 3,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 3,
+   "v": 4,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 1
+  },
+  {
+   "event": "enqueue",
+   "v": 4,
+   "why": "indegree reached 0",
+   "queue": [
+    4
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 4,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 4,
+   "v": 5,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 2
+  },
+  {
+   "event": "enqueue",
+   "v": 5,
+   "why": "indegree reached 0",
+   "queue": [
+    5
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 5,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 5,
+   "v": 6,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 3
+  },
+  {
+   "event": "enqueue",
+   "v": 6,
+   "why": "indegree reached 0",
+   "queue": [
+    6
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 6,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 6,
+   "v": 7,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 4
+  },
+  {
+   "event": "enqueue",
+   "v": 7,
+   "why": "indegree reached 0",
+   "queue": [
+    7
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 7,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 7,
+   "v": 8,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 5
+  },
+  {
+   "event": "enqueue",
+   "v": 8,
+   "why": "indegree reached 0",
+   "queue": [
+    8
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 8,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 8,
+   "v": 9,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 6
+  },
+  {
+   "event": "enqueue",
+   "v": 9,
+   "why": "indegree reached 0",
+   "queue": [
+    9
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 9,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 9,
+   "v": 10,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 7
+  },
+  {
+   "event": "enqueue",
+   "v": 10,
+   "why": "indegree reached 0",
+   "queue": [
+    10
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 10,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 10,
+   "v": 11,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 8
+  },
+  {
+   "event": "enqueue",
+   "v": 11,
+   "why": "indegree reached 0",
+   "queue": [
+    11
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 11,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 11,
+   "v": 12,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 9
+  },
+  {
+   "event": "enqueue",
+   "v": 12,
+   "why": "indegree reached 0",
+   "queue": [
+    12
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 12,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 12,
+   "v": 13,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 10
+  },
+  {
+   "event": "enqueue",
+   "v": 13,
+   "why": "indegree reached 0",
+   "queue": [
+    13
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 13,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 13,
+   "v": 14,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 11
+  },
+  {
+   "event": "enqueue",
+   "v": 14,
+   "why": "indegree reached 0",
+   "queue": [
+    14
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 14,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 14,
+   "v": 15,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 12
+  },
+  {
+   "event": "enqueue",
+   "v": 15,
+   "why": "indegree reached 0",
+   "queue": [
+    15
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 15,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 15,
+   "v": 16,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 13
+  },
+  {
+   "event": "enqueue",
+   "v": 16,
+   "why": "indegree reached 0",
+   "queue": [
+    16
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 16,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 16,
+   "v": 17,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 14
+  },
+  {
+   "event": "enqueue",
+   "v": 17,
+   "why": "indegree reached 0",
+   "queue": [
+    17
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 17,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 17,
+   "v": 18,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 15
+  },
+  {
+   "event": "enqueue",
+   "v": 18,
+   "why": "indegree reached 0",
+   "queue": [
+    18
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 18,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 18,
+   "v": 19,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 16
+  },
+  {
+   "event": "enqueue",
+   "v": 19,
+   "why": "indegree reached 0",
+   "queue": [
+    19
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 19,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 19,
+   "v": 20,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 17
+  },
+  {
+   "event": "enqueue",
+   "v": 20,
+   "why": "indegree reached 0",
+   "queue": [
+    20
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 20,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 20,
+   "v": 21,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 18
+  },
+  {
+   "event": "enqueue",
+   "v": 21,
+   "why": "indegree reached 0",
+   "queue": [
+    21
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 21,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 21,
+   "v": 22,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 19
+  },
+  {
+   "event": "enqueue",
+   "v": 22,
+   "why": "indegree reached 0",
+   "queue": [
+    22
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 22,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 22,
+   "v": 23,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 20
+  },
+  {
+   "event": "enqueue",
+   "v": 23,
+   "why": "indegree reached 0",
+   "queue": [
+    23
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 23,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 23,
+   "v": 24,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 21
+  },
+  {
+   "event": "enqueue",
+   "v": 24,
+   "why": "indegree reached 0",
+   "queue": [
+    24
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 24,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 24,
+   "v": 25,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 22
+  },
+  {
+   "event": "enqueue",
+   "v": 25,
+   "why": "indegree reached 0",
+   "queue": [
+    25
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 25,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 25,
+   "v": 26,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 23
+  },
+  {
+   "event": "enqueue",
+   "v": 26,
+   "why": "indegree reached 0",
+   "queue": [
+    26
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 26,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 26,
+   "v": 27,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 24
+  },
+  {
+   "event": "enqueue",
+   "v": 27,
+   "why": "indegree reached 0",
+   "queue": [
+    27
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 27,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 27,
+   "v": 28,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 25
+  },
+  {
+   "event": "enqueue",
+   "v": 28,
+   "why": "indegree reached 0",
+   "queue": [
+    28
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 28,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 28,
+   "v": 29,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 26
+  },
+  {
+   "event": "enqueue",
+   "v": 29,
+   "why": "indegree reached 0",
+   "queue": [
+    29
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 29,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 29,
+   "v": 30,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 27
+  },
+  {
+   "event": "enqueue",
+   "v": 30,
+   "why": "indegree reached 0",
+   "queue": [
+    30
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 30,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 30,
+   "v": 31,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 28
+  },
+  {
+   "event": "enqueue",
+   "v": 31,
+   "why": "indegree reached 0",
+   "queue": [
+    31
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 31,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 31,
+   "v": 32,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 29
+  },
+  {
+   "event": "enqueue",
+   "v": 32,
+   "why": "indegree reached 0",
+   "queue": [
+    32
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 32,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 32,
+   "v": 33,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 30
+  },
+  {
+   "event": "enqueue",
+   "v": 33,
+   "why": "indegree reached 0",
+   "queue": [
+    33
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 33,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 33,
+   "v": 34,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 31
+  },
+  {
+   "event": "enqueue",
+   "v": 34,
+   "why": "indegree reached 0",
+   "queue": [
+    34
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 34,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 34,
+   "v": 35,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 32
+  },
+  {
+   "event": "enqueue",
+   "v": 35,
+   "why": "indegree reached 0",
+   "queue": [
+    35
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 35,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 35,
+   "v": 36,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 33
+  },
+  {
+   "event": "enqueue",
+   "v": 36,
+   "why": "indegree reached 0",
+   "queue": [
+    36
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 36,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 36,
+   "v": 37,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 34
+  },
+  {
+   "event": "enqueue",
+   "v": 37,
+   "why": "indegree reached 0",
+   "queue": [
+    37
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 37,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 37,
+   "v": 38,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 35
+  },
+  {
+   "event": "enqueue",
+   "v": 38,
+   "why": "indegree reached 0",
+   "queue": [
+    38
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 38,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 38,
+   "v": 39,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 36
+  },
+  {
+   "event": "enqueue",
+   "v": 39,
+   "why": "indegree reached 0",
+   "queue": [
+    39
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 39,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 39,
+   "v": 40,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 37
+  },
+  {
+   "event": "enqueue",
+   "v": 40,
+   "why": "indegree reached 0",
+   "queue": [
+    40
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 40,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 40,
+   "v": 41,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 38
+  },
+  {
+   "event": "enqueue",
+   "v": 41,
+   "why": "indegree reached 0",
+   "queue": [
+    41
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 41,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 41,
+   "v": 42,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 39
+  },
+  {
+   "event": "enqueue",
+   "v": 42,
+   "why": "indegree reached 0",
+   "queue": [
+    42
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 42,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 42,
+   "v": 43,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 40
+  },
+  {
+   "event": "enqueue",
+   "v": 43,
+   "why": "indegree reached 0",
+   "queue": [
+    43
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 43,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 43,
+   "v": 44,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 41
+  },
+  {
+   "event": "enqueue",
+   "v": 44,
+   "why": "indegree reached 0",
+   "queue": [
+    44
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 44,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 44,
+   "v": 45,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 42
+  },
+  {
+   "event": "enqueue",
+   "v": 45,
+   "why": "indegree reached 0",
+   "queue": [
+    45
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 45,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 45,
+   "v": 46,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 43
+  },
+  {
+   "event": "enqueue",
+   "v": 46,
+   "why": "indegree reached 0",
+   "queue": [
+    46
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 46,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 46,
+   "v": 47,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 44
+  },
+  {
+   "event": "enqueue",
+   "v": 47,
+   "why": "indegree reached 0",
+   "queue": [
+    47
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 47,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 47,
+   "v": 48,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 45
+  },
+  {
+   "event": "enqueue",
+   "v": 48,
+   "why": "indegree reached 0",
+   "queue": [
+    48
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 48,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 48,
+   "v": 49,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 46
+  },
+  {
+   "event": "enqueue",
+   "v": 49,
+   "why": "indegree reached 0",
+   "queue": [
+    49
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 49,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 49,
+   "v": 50,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 47
+  },
+  {
+   "event": "enqueue",
+   "v": 50,
+   "why": "indegree reached 0",
+   "queue": [
+    50
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 50,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 50,
+   "v": 51,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 48
+  },
+  {
+   "event": "enqueue",
+   "v": 51,
+   "why": "indegree reached 0",
+   "queue": [
+    51
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 51,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 51,
+   "v": 52,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 49
+  },
+  {
+   "event": "enqueue",
+   "v": 52,
+   "why": "indegree reached 0",
+   "queue": [
+    52
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 52,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 52,
+   "v": 53,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 50
+  },
+  {
+   "event": "enqueue",
+   "v": 53,
+   "why": "indegree reached 0",
+   "queue": [
+    53
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 53,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 53,
+   "v": 54,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 51
+  },
+  {
+   "event": "enqueue",
+   "v": 54,
+   "why": "indegree reached 0",
+   "queue": [
+    54
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 54,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 54,
+   "v": 55,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 52
+  },
+  {
+   "event": "enqueue",
+   "v": 55,
+   "why": "indegree reached 0",
+   "queue": [
+    55
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 55,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 55,
+   "v": 56,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 53
+  },
+  {
+   "event": "enqueue",
+   "v": 56,
+   "why": "indegree reached 0",
+   "queue": [
+    56
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 56,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 56,
+   "v": 57,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 54
+  },
+  {
+   "event": "enqueue",
+   "v": 57,
+   "why": "indegree reached 0",
+   "queue": [
+    57
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 57,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 57,
+   "v": 58,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 55
+  },
+  {
+   "event": "enqueue",
+   "v": 58,
+   "why": "indegree reached 0",
+   "queue": [
+    58
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 58,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 58,
+   "v": 59,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 56
+  },
+  {
+   "event": "enqueue",
+   "v": 59,
+   "why": "indegree reached 0",
+   "queue": [
+    59
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 59,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 59,
+   "v": 60,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 57
+  },
+  {
+   "event": "enqueue",
+   "v": 60,
+   "why": "indegree reached 0",
+   "queue": [
+    60
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 60,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 60,
+   "v": 61,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 58
+  },
+  {
+   "event": "enqueue",
+   "v": 61,
+   "why": "indegree reached 0",
+   "queue": [
+    61
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 61,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 61,
+   "v": 62,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 59
+  },
+  {
+   "event": "enqueue",
+   "v": 62,
+   "why": "indegree reached 0",
+   "queue": [
+    62
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 62,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 62,
+   "v": 63,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 60
+  },
+  {
+   "event": "enqueue",
+   "v": 63,
+   "why": "indegree reached 0",
+   "queue": [
+    63
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 63,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 63,
+   "v": 64,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 61
+  },
+  {
+   "event": "enqueue",
+   "v": 64,
+   "why": "indegree reached 0",
+   "queue": [
+    64
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 64,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 64,
+   "v": 65,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 62
+  },
+  {
+   "event": "enqueue",
+   "v": 65,
+   "why": "indegree reached 0",
+   "queue": [
+    65
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 65,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 65,
+   "v": 66,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 63
+  },
+  {
+   "event": "enqueue",
+   "v": 66,
+   "why": "indegree reached 0",
+   "queue": [
+    66
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 66,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 66,
+   "v": 67,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 64
+  },
+  {
+   "event": "enqueue",
+   "v": 67,
+   "why": "indegree reached 0",
+   "queue": [
+    67
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 67,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 67,
+   "v": 68,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 65
+  },
+  {
+   "event": "enqueue",
+   "v": 68,
+   "why": "indegree reached 0",
+   "queue": [
+    68
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 68,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 68,
+   "v": 69,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 66
+  },
+  {
+   "event": "enqueue",
+   "v": 69,
+   "why": "indegree reached 0",
+   "queue": [
+    69
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 69,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 69,
+   "v": 70,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 67
+  },
+  {
+   "event": "enqueue",
+   "v": 70,
+   "why": "indegree reached 0",
+   "queue": [
+    70
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 70,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 70,
+   "v": 71,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 68
+  },
+  {
+   "event": "enqueue",
+   "v": 71,
+   "why": "indegree reached 0",
+   "queue": [
+    71
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 71,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 71,
+   "v": 72,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 69
+  },
+  {
+   "event": "enqueue",
+   "v": 72,
+   "why": "indegree reached 0",
+   "queue": [
+    72
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 72,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 72,
+   "v": 73,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 70
+  },
+  {
+   "event": "enqueue",
+   "v": 73,
+   "why": "indegree reached 0",
+   "queue": [
+    73
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 73,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 73,
+   "v": 74,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 71
+  },
+  {
+   "event": "enqueue",
+   "v": 74,
+   "why": "indegree reached 0",
+   "queue": [
+    74
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 74,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 74,
+   "v": 75,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 72
+  },
+  {
+   "event": "enqueue",
+   "v": 75,
+   "why": "indegree reached 0",
+   "queue": [
+    75
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 75,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 75,
+   "v": 76,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 73
+  },
+  {
+   "event": "enqueue",
+   "v": 76,
+   "why": "indegree reached 0",
+   "queue": [
+    76
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 76,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 76,
+   "v": 77,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 74
+  },
+  {
+   "event": "enqueue",
+   "v": 77,
+   "why": "indegree reached 0",
+   "queue": [
+    77
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 77,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 77,
+   "v": 78,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 75
+  },
+  {
+   "event": "enqueue",
+   "v": 78,
+   "why": "indegree reached 0",
+   "queue": [
+    78
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 78,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 78,
+   "v": 79,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 76
+  },
+  {
+   "event": "enqueue",
+   "v": 79,
+   "why": "indegree reached 0",
+   "queue": [
+    79
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 79,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 79,
+   "v": 80,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 77
+  },
+  {
+   "event": "enqueue",
+   "v": 80,
+   "why": "indegree reached 0",
+   "queue": [
+    80
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 80,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 80,
+   "v": 81,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 78
+  },
+  {
+   "event": "enqueue",
+   "v": 81,
+   "why": "indegree reached 0",
+   "queue": [
+    81
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 81,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 81,
+   "v": 82,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 79
+  },
+  {
+   "event": "enqueue",
+   "v": 82,
+   "why": "indegree reached 0",
+   "queue": [
+    82
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 82,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 82,
+   "v": 83,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 80
+  },
+  {
+   "event": "enqueue",
+   "v": 83,
+   "why": "indegree reached 0",
+   "queue": [
+    83
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 83,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 83,
+   "v": 84,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 81
+  },
+  {
+   "event": "enqueue",
+   "v": 84,
+   "why": "indegree reached 0",
+   "queue": [
+    84
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 84,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 84,
+   "v": 85,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 82
+  },
+  {
+   "event": "enqueue",
+   "v": 85,
+   "why": "indegree reached 0",
+   "queue": [
+    85
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 85,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 85,
+   "v": 86,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 83
+  },
+  {
+   "event": "enqueue",
+   "v": 86,
+   "why": "indegree reached 0",
+   "queue": [
+    86
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 86,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 86,
+   "v": 87,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 84
+  },
+  {
+   "event": "enqueue",
+   "v": 87,
+   "why": "indegree reached 0",
+   "queue": [
+    87
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 87,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 87,
+   "v": 88,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 85
+  },
+  {
+   "event": "enqueue",
+   "v": 88,
+   "why": "indegree reached 0",
+   "queue": [
+    88
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 88,
+   "queue": []
+  },
+  {
+   "event": "decrement",
+   "u": 88,
+   "v": 89,
+   "indegree_before": 1,
+   "indegree_after": 0,
+   "removal_reads": 86
+  },
+  {
+   "event": "enqueue",
+   "v": 89,
+   "why": "indegree reached 0",
+   "queue": [
+    89
+   ]
+  },
+  {
+   "event": "dequeue",
+   "v": 89,
+   "queue": []
+  },
+  {
+   "event": "done",
+   "removed": 87,
+   "V": 90,
+   "cycle": true,
+   "indegree": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
