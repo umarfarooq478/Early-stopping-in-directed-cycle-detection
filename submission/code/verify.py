@@ -165,7 +165,7 @@ def main():
             meas = {k: int(v) for k, v in c.items()}
             diffs = [f"{k}: predicted {pred[k]} measured {meas.get(k)}" for k in pred if meas.get(k) != pred[k]]
             rec(cid, method, "counters_match_frozen_hand_prediction", not diffs,
-                "all %d counters equal the FROZEN prediction (work/derivations)" % len(pred) if not diffs
+                "all %d counters equal the FROZEN prediction (results/analysis/D01-D04)" % len(pred) if not diffs
                 else "MISMATCH " + "; ".join(diffs))
             tm = o["time_ns"]
             ok = len(tm["repeats"]) == 5 and tm["median"] == sorted(tm["repeats"])[2] and all(t > 0 for t in tm["repeats"])

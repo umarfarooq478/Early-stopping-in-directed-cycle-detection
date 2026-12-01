@@ -1,6 +1,5 @@
 % CS5005 Advanced Analysis of Algorithms, Fall 2026
 % Standard group report template Revision 3. Compile with pdfLaTeX.
-% Replace every guidance paragraph and placeholder. Keep section order and layout.
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -208,7 +207,7 @@ Table~\ref{tab:res} gives all counters (\Path{results/measurements.csv}, \Path{r
 
 \textbf{Case ID and input:} \Path{A1_CHAL_LATE_090_RELAB} (\Path{data/A1_CHAL_LATE_090_RELAB.json}): \Path{A1_LATE_090} with $87,88,89\to0,1,2$ and chain $i\to i{+}3$; $V=90$, $E=89$ unchanged. Traces: \Path{results/traces/A1_CHAL_LATE_090_RELAB_dfs_trace.json} and \Path{..._kahn_trace.json}.
 
-\textbf{Prediction and observed result:} predicted and observed: DFS $3$ reads, $3$ entered, depth $3$ (certificate edge $2\to0$); Kahn unchanged ($89+86=175$) (Fig.~\ref{fig:chal}). The Boolean is unchanged because relabelling is an isomorphism. On the original labelling DFS read $89$ entries; Kahn's time ratio rose to $18.9$ (median $20.0\,\mu$s vs.\ $1.1\,\mu$s; CPython's colour-array fill is one C call, so the unit model's $2.9$ understates it).
+\textbf{Prediction and observed result:} predicted and observed: DFS $3$ reads, $3$ entered, depth $3$ (certificate edge $2\to0$); Kahn unchanged ($89+86=175$) (Fig.~\ref{fig:chal}). The Boolean is unchanged because relabelling is an isomorphism. On the original labelling DFS read $89$ entries. On the relabelled input the Kahn/DFS median time ratio is $18.9$ (median $20.0\,\mu$s vs.\ $1.1\,\mu$s; CPython's colour-array fill is one C call, so the unit model's $2.9$ understates it).
 
 \begin{figure}[!t]
 \centering

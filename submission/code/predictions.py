@@ -1,4 +1,4 @@
-"""Frozen hand predictions (work/derivations/D01, D02 — NOT derived from program output).
+"""Frozen hand predictions (results/analysis/D01, D02 — NOT derived from program output).
 
 Closed forms in V (D01 §2, D02 §2) plus the W06 and challenge constants (D01 §1,§3; D02 §1,§3).
 Used only for the prediction-vs-measured comparison (verify.py, make_plots.py).

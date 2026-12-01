@@ -22,7 +22,7 @@ python3 code/make_plots.py          # report/figures/*.pdf, results/plot_data/*.
 (cd code/slides_src && pdflatex -interaction=nonstopmode -halt-on-error presentation.tex && cp presentation.pdf ../../slides/presentation.pdf)
 ```
 Analysis evidence cited by the report (frozen derivations D01–D04, SHA-256 list, erratum M00, independent re-derivation R0, cross-reviews) is in `results/analysis/`.
-Re-running regenerates counters exactly; the `time_ns` rows change (machine dependent), the timing text change on re-run; the timing sentences and the 18.9 ratio in the report text then describe the saved run only.
+Re-running regenerates counters exactly; the `time_ns` rows change (machine dependent); the timing sentences and the 18.9 ratio in the report text then describe the saved run only.
 
 **Reproduce one report result** (the challenge row of Table 1, DFS 3 reads / Kahn 175):
 `python3 code/reproduce_result.py A1_CHAL_LATE_090_RELAB` — recomputes both methods from `data/A1_CHAL_LATE_090_RELAB.json` and compares every counter with `results/measurements.csv` (all lines print `OK`).
