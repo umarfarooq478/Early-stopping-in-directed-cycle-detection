@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../submission"
 find . -name __pycache__ -type d -prune -exec rm -rf {} +
+mkdir -p results/analysis
+cp ../work/derivations/D0*.md ../work/derivations/M00*.md ../work/derivations_sha256.txt ../work/reviews/S1_reviews_kahn.md ../work/reviews/S2_reviews_dfs.md ../work/reviews/CHECK_R0_independent_derivations.md results/analysis/
 (cd report && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null)
 mkdir -p ../work/upload
 cp report/main.pdf ../work/upload/CS5005_G15_A1_Report.pdf

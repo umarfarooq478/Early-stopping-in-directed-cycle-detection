@@ -42,7 +42,7 @@
 \textbf{Kahn:} build \WkahnBuild\ reads; queue [0]; dequeue 0: \WkahnRem\ reads, nothing hits 0; stall, removed $1<6$.\\
 \textbf{Total = \WkahnTot}, peak queue 1.\medskip
 
-Predicted by hand before running: 7 and 8+3=11 --- matched.
+Predicted analytically before running: 7 and 8+3=11 --- matched.
 \end{columns}
 \end{frame}
 
@@ -70,7 +70,7 @@ Constant reads still leave $V$ initialisations: relabelled challenge costs $90+3
 \centering
 \includegraphics[width=.92\linewidth]{../../report/figures/fig1_edge_reads.pdf}\\[2pt]
 \footnotesize At $V=270$: acyclic DFS \ACYdfs\ vs Kahn \ACYkahn; cycle \CYCdfs\ vs \CYCkahn; late cycle \LATEdfs\ vs \LATEkahn.\\
-All 99 counters = frozen predictions. Timing (5 runs + median) is secondary: recursion overhead can make Kahn faster at equal reads.
+All 132 counter values = frozen predictions. Timing (5 runs + median) is secondary: recursion overhead can make Kahn faster at equal reads.
 \end{frame}
 
 \begin{frame}{Challenge: relabel the late cycle to IDs 0,1,2 \hfill \who{Abdul}}

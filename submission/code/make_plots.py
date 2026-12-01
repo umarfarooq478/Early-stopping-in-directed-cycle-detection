@@ -89,8 +89,8 @@ ax.set_xticks(list(x))
 ax.set_xticklabels([f"{r[0]}\n({r[1]})" for r in rows2], fontsize=7)
 ax.set_ylabel("edge reads (edges)", fontsize=8)
 ax.tick_params(labelsize=7)
-ax.legend(fontsize=7, loc="upper center")
-ax.set_ylim(0, 215)
+ax.legend(fontsize=7, loc="upper center", ncol=2)
+ax.set_ylim(0, 260)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig2_challenge.pdf"))
 plt.close(fig)
@@ -143,23 +143,4 @@ with open(os.path.join(ROOT, "report", "table_results.tex"), "w") as f:
     f.write("\\begin{tabular}{@{}lrrcrrrrrrrrc@{}}\n\\toprule\n"
             "Case ID & $V$ & $E$ & cyc & D reads & D ent. & D depth & K build & K rem. & K total & K removed & K peak q & =pred\\\\\n"
             "\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
-rows_t = []
-for c in order:
-    dm, km = T[(c, "dfs")]["median"], T[(c, "kahn")]["median"]
-    rows_t.append((c.replace("A1_", "").replace("_", "\\_"), dm / 1000, km / 1000, km / dm))
-half = (len(rows_t) + 1) // 2
-lines = []
-for a in range(half):
-    r = rows_t[a]
-    cells = f"\\texttt{{{r[0]}}} & {r[1]:.1f} & {r[2]:.1f} & {r[3]:.2f}"
-    if a + half < len(rows_t):
-        r = rows_t[a + half]
-        cells += f" & \\texttt{{{r[0]}}} & {r[1]:.1f} & {r[2]:.1f} & {r[3]:.2f}"
-    else:
-        cells += " & & & &"
-    lines.append(cells + " \\\\")
-with open(os.path.join(ROOT, "report", "table_timing.tex"), "w") as f:
-    f.write("\\begin{tabular}{@{}lrrrlrrr@{}}\n\\toprule\n"
-            "Case (A1\\_ prefix) & DFS & Kahn & K/D & Case & DFS & Kahn & K/D\\\\\n\\midrule\n"
-            + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
 print("plots + plot data written; mismatches:", sum(1 for r in pv if r[5] != "yes"))

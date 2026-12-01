@@ -12,5 +12,5 @@ Reviewed: `code/dfs_cycle.py`, `results/outputs/*_dfs.json`, `results/traces/A1_
 | State init not in edge counts | `state_init_entries = n` reported separately | PASS |
 | Recursion limit | `sys.setrecursionlimit(10000)` ≥ 270+ frames; documented | PASS |
 | Independence of verifier | `verify.py` imports neither algorithm module | PASS |
-| Frozen predictions | all 99 DFS+Kahn counters equal D01/D02 (checks.csv, `prediction_vs_measured.csv` mismatches=0) | PASS |
+| Frozen predictions | all 132 DFS+Kahn counters equal D01/D02 (checks.csv, `prediction_vs_measured.csv` mismatches=0) | PASS |
 Caveat: at V=270 acyclic the recursion depth is 270 frames; larger V would need an iterative DFS or a higher limit (outside this brief).
