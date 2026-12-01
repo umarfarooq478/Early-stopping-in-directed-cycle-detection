@@ -1,0 +1,1 @@
+Read GRAPH_SPEC.md and your assigned PDF. The graph input/verification helpers and any named baseline are supplied; your required implementation is stated in the brief. Use Python 3.10+ or translate with attribution.
