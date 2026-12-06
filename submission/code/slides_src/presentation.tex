@@ -131,7 +131,43 @@
 \Text{595}{292}{311}{14.5}{DFS fell from \LdfsEx{} to \CdfsEx{} reads; Kahn stayed at \CkahnTot. Same graph, same answer: only the root order now meets the cycle first. DFS still initialises 90 colours.}
 \Who{Abdul Rehman}
 \end{slide}
-% ---------- 10
+% ---------- 10 individual: Abdul 1
+\begin{slide}
+\Title{Abdul Rehman: DFS implementation and justification}
+\Label{54}{120}{852}{What I implemented and instrumented}
+\Text{54}{150}{852}{14}{\texttt{code/dfs\_cycle.py}, \texttt{dfs\_has\_cycle}: recursive \texttt{visit}, grey on entry, black on finish. The edge counter is incremented before the colour test, so black targets and the certificate edge are counted. The first grey edge returns \texttt{True} through every frame and the root loop. It also records vertices entered, peak depth and the certificate edge.}
+\Label{54}{296}{852}{Why the grey-edge rule is correct}
+\Text{54}{326}{852}{14}{Grey vertices are exactly the recursion path, so an edge to a grey vertex closes a cycle (sound). For a cyclic graph, the predecessor of the first-entered cycle vertex is reached while that vertex is still grey (complete). A black vertex is finished and cannot reach the current one: in \texttt{A1\_W06} the edge $2{\to}1$ is black, and the acyclic family has $V{-}2$ black reads.}
+\Who{Abdul Rehman}
+\end{slide}
+% ---------- 11 individual: Abdul 2
+\begin{slide}
+\Title{Abdul Rehman: DFS trace and labelling extremes}
+\Label{54}{120}{852}{Hand trace of A1\_W06 (7 reads of 8)}
+\Text{54}{150}{852}{14}{$0{\to}1$, $1{\to}5$ (5 and 1 turn black), $0{\to}2$, $2{\to}1$ black: no certificate, $2{\to}3$, $3{\to}4$, $4{\to}2$ grey: stop. The entry $0{\to}5$ is never read. Predicted 7 reads, 6 entered, depth 4 before running; measured the same.}
+\Label{54}{266}{852}{Late-cycle family: minimum and maximum over labellings}
+\Text{54}{296}{852}{14}{DFS reads $3+(V{-}4-k^\ast)$, where $k^\ast$ is the first chain position labelled below the smallest cycle ID (or just 3 if none). Minimum 3, e.g.\ cycle IDs 0, 1, 2 (the challenge); maximum $E=V{-}1$ when the chain head is labelled below the cycle (\LdfsEx{} at $V=90$). Checked on all 40320 labellings at $V=8$: values 3 to 7, maximum for exactly $1/4$ of them.}
+\Who{Abdul Rehman}
+\end{slide}
+% ---------- 12 individual: Umar 1
+\begin{slide}
+\Title{Umar Farooq: Kahn implementation and stopping criterion}
+\Label{54}{120}{852}{What I implemented and traced}
+\Text{54}{150}{852}{14}{\texttt{code/kahn\_cycle.py}, \texttt{kahn\_has\_cycle}: pass 1 builds indegrees ($E$ reads), FIFO seeded in ascending ID, a neighbour is enqueued exactly when its indegree reaches 0, one removal read per outgoing entry. \texttt{A1\_W06}: indegrees $[0,2,2,1,1,2]$, 8 build reads, dequeue 0 (3 reads), queue empty, removed $1<6$: \WkahnTot{} reads in total.}
+\Label{54}{296}{852}{Why removed $<V$ is exactly a cycle}
+\Text{54}{326}{852}{14}{A dequeued vertex has all predecessors removed, so the first removed vertex of a cycle would still have an unremoved predecessor: cycle vertices are never removed. If removal stops with a set $S$ left over, every vertex in $S$ has a predecessor in $S$, and walking back through $S$ repeats a vertex: a cycle. Each vertex is enqueued once, so the loop ends after at most $V$ dequeues.}
+\Who{Umar Farooq}
+\end{slide}
+% ---------- 13 individual: Umar 2
+\begin{slide}
+\Title{Umar Farooq: independent checks of every cycle decision}
+\Label{54}{120}{852}{How verify.py stays independent}
+\Text{54}{150}{852}{14}{\texttt{code/verify.py} imports neither the DFS nor the Kahn code. It decides each case by BFS reachability (a cycle exists exactly when some vertex reaches itself) and takes the expected answer from the generator's known structure. It runs outside all counters and timing.}
+\Label{54}{266}{852}{What it checks: 231 checks, all true}
+\Text{54}{296}{852}{14}{Both Booleans match the generator and each other. A witness: the DFS certificate edge closes a real cycle (challenge: $2{\to}0$ with path $0{\to}1{\to}2$), no cycle vertex was removed by Kahn, or an acyclic input passes \texttt{verify\_topological}. Kahn removal order respects predecessors, counter identities hold, and all 132 counter values equal the frozen predictions.}
+\Who{Umar Farooq}
+\end{slide}
+% ---------- 14
 \begin{slide}
 \Title{Conclusion and limitation}
 \Label{54}{120}{852}{Answer to the investigation question}

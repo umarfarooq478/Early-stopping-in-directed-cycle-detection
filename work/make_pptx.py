@@ -119,6 +119,33 @@ text(sl, 595, 150, 311, 100, "A1_LATE_090 relabelled so the 3-cycle has IDs 0, 1
 label(sl, 595, 262, 311, "What happened")
 text(sl, 595, 292, 311, 160, f"DFS fell from {N['LdfsEx']} to {N['CdfsEx']} reads; Kahn stayed at {N['CkahnTot']}. Same graph, same answer: only the root order now meets the cycle first. DFS still initialises 90 colours.", 14)
 
+
+def two(title, who, l1, t1, l2, t2, y2=296):
+    sl = base(title, who)
+    label(sl, 54, 118, 852, l1); text(sl, 54, 150, 852, 130, t1, 14.5)
+    label(sl, 54, y2, 852, l2); text(sl, 54, y2 + 30, 852, 140, t2, 14.5)
+
+two("Abdul Rehman: DFS implementation and justification", A,
+    "What I implemented and instrumented",
+    "code/dfs_cycle.py, dfs_has_cycle: recursive visit, grey on entry, black on finish. The edge counter is incremented before the colour test, so black targets and the certificate edge are counted. The first grey edge returns True through every frame and the root loop. It also records vertices entered, peak depth and the certificate edge.",
+    "Why the grey-edge rule is correct",
+    "Grey vertices are exactly the recursion path, so an edge to a grey vertex closes a cycle (sound). For a cyclic graph, the predecessor of the first-entered cycle vertex is reached while that vertex is still grey (complete). A black vertex is finished and cannot reach the current one: in A1_W06 the edge 2→1 is black, and the acyclic family has V−2 black reads.")
+two("Abdul Rehman: DFS trace and labelling extremes", A,
+    "Hand trace of A1_W06 (7 reads of 8)",
+    "0→1, 1→5 (5 and 1 turn black), 0→2, 2→1 black: no certificate, 2→3, 3→4, 4→2 grey: stop. The entry 0→5 is never read. Predicted 7 reads, 6 entered, depth 4 before running; measured the same.",
+    "Late-cycle family: minimum and maximum over labellings",
+    "DFS reads 3 + (V−4−k*), where k* is the first chain position labelled below the smallest cycle ID (or just 3 if none). Minimum 3, e.g. cycle IDs 0, 1, 2 (the challenge); maximum E = V−1 when the chain head is labelled below the cycle (" + N["LdfsEx"] + " at V = 90). Checked on all 40320 labellings at V = 8: values 3 to 7, maximum for exactly 1/4 of them.", 266)
+two("Umar Farooq: Kahn implementation and stopping criterion", U,
+    "What I implemented and traced",
+    "code/kahn_cycle.py, kahn_has_cycle: pass 1 builds indegrees (E reads), FIFO seeded in ascending ID, a neighbour is enqueued exactly when its indegree reaches 0, one removal read per outgoing entry. A1_W06: indegrees [0,2,2,1,1,2], 8 build reads, dequeue 0 (3 reads), queue empty, removed 1 < 6: " + N["WkahnTot"] + " reads in total.",
+    "Why removed < V is exactly a cycle",
+    "A dequeued vertex has all predecessors removed, so the first removed vertex of a cycle would still have an unremoved predecessor: cycle vertices are never removed. If removal stops with a set S left over, every vertex in S has a predecessor in S, and walking back through S repeats a vertex: a cycle. Each vertex is enqueued once, so the loop ends after at most V dequeues.")
+two("Umar Farooq: independent checks of every cycle decision", U,
+    "How verify.py stays independent",
+    "code/verify.py imports neither the DFS nor the Kahn code. It decides each case by BFS reachability (a cycle exists exactly when some vertex reaches itself) and takes the expected answer from the generator's known structure. It runs outside all counters and timing.",
+    "What it checks: 231 checks, all true",
+    "Both Booleans match the generator and each other. A witness: the DFS certificate edge closes a real cycle (challenge: 2→0 with path 0→1→2), no cycle vertex was removed by Kahn, or an acyclic input passes verify_topological. Kahn removal order respects predecessors, counter identities hold, and all 132 counter values equal the frozen predictions.", 266)
+
 sl = base("Conclusion and limitation", U)
 label(sl, 54, 118, 852, "Answer to the investigation question")
 text(sl, 54, 150, 852, 150, f"Early-stopping DFS never needs more adjacency reads than indegree elimination. It goes below E only when the first grey edge comes early in DFS order ({N['LdfsEx']} reads became {N['CdfsEx']} on one graph), while Kahn's mandatory E-read indegree pass cannot stop early. With a late, absent or all-covering cycle DFS gains nothing below E. Worst case is Θ(V+E) for both.", 15)
