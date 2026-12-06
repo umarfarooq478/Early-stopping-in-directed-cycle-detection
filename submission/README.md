@@ -50,7 +50,7 @@ Deterministic counts have a blank `repeat`.
 - `results/outputs/<case_id>_<method>.json` (22 files). Fields: `case_id, method, input_file, V, E, cycle, instrumented_run_matches_counter_run, counters{metric:value}, units, time_ns{repeats[5], median, unit}`; dfs adds `certificate_edge` `[u,v]` and `entry_order`; kahn adds `removal_order`.
 - `results/traces/A1_W06_{dfs,kahn}_trace.{json,csv}` (worked example) and `A1_CHAL_LATE_090_RELAB_{dfs,kahn}_trace.{json,csv}`. DFS events: `enter` (depth, colours W/G/B string), `edge` (target colour, type, running examinations), `finish`. Kahn events: `indegrees_built`, `enqueue`, `dequeue`, `decrement` (before/after), `done`.
 - `results/plot_data/*.csv` numeric data behind every figure/table; `results/environment.json`.
-- `slides/presentation.pdf` (source `code/slides_src/presentation.tex`).
+- `slides/presentation.pdf` (10 slides following the course two-student presentation template; source `code/slides_src/presentation.tex`, built with pdflatex twice).
 
 ## Cases
 `A1_ACY_030|090|270` (acyclic_chain), `A1_CYC_030|090|270` (one_long_cycle), `A1_LATE_030|090|270` (late_small_cycle), `A1_W06` (worked_example, V=6, E=8, own design — see report §3), `A1_CHAL_LATE_090_RELAB` (challenge_relabelled). 11 cases × 2 methods = 22 outputs.

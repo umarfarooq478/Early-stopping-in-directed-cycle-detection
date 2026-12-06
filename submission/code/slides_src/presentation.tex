@@ -1,99 +1,143 @@
-% Beamer source for slides/presentation.pdf. Numbers come from code/slides_src/numbers.tex (written by make_plots.py from results/).
-% Build (from code/slides_src/):  pdflatex presentation.tex && cp presentation.pdf ../../slides/presentation.pdf
-\documentclass[aspectratio=169,10pt]{beamer}
-\usetheme{default}
-\usecolortheme{seahorse}
-\setbeamertemplate{navigation symbols}{}
+% Slides for slides/presentation.pdf, laid out after the course "Two-Student Presentation Template" (10 slides, 960x540pt).
+% Numbers come from numbers.tex (written by code/make_plots.py from results/measurements.csv).
+% Build (from code/slides_src/): pdflatex presentation.tex && pdflatex presentation.tex && cp presentation.pdf ../../slides/presentation.pdf
+\documentclass[12pt]{article}
+\usepackage[paperwidth=960bp,paperheight=540bp,margin=0bp]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage{tikz}
-\usepackage{booktabs}
+\usepackage{array}
 \input{numbers.tex}
-\newcommand{\who}[1]{{\footnotesize\color{blue!50!black}#1}}
-\title{Early stopping in directed cycle detection}
-\subtitle{CS5005 | G15 | A1 --- DFS with early stopping vs.\ Kahn indegree elimination}
-\author{Abdul Rehman (26I-7828) \and Umar Farooq (26I-7832)}
-\date{Fall 2026}
+\definecolor{navy}{HTML}{15304A}
+\definecolor{ink}{HTML}{55677A}
+\definecolor{rulec}{HTML}{B9CCD3}
+\definecolor{mint}{HTML}{E8F2F0}
+\definecolor{mintb}{HTML}{C5D9D6}
+\definecolor{teal}{HTML}{0B7A73}
+\definecolor{tealL}{HTML}{9FD8D0}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\Pos}[4]{\node[anchor=north west,text width=#3bp,inner sep=0,align=left] at (#1,-#2) {#4};}
+\newcommand{\Title}[1]{\Pos{54}{40}{850}{\color{navy}\fontsize{25}{28}\selectfont\bfseries #1}}
+\newcommand{\Label}[4]{\Pos{#1}{#2}{#3}{\color{navy}\fontsize{12.5}{14}\selectfont\bfseries #4}\draw[rulec,line width=.6bp] (#1,-#2-19) -- (#1+#3,-#2-19);}
+\newcommand{\Body}[4]{\Pos{#1}{#2}{#3}{\color{ink}\fontsize{#4}{#4*1.22}\selectfont}}
+\newcommand{\Text}[5]{\Pos{#1}{#2}{#3}{\color{ink}\fontsize{#4}{\the\dimexpr#4pt+4.5pt\relax}\selectfont #5}}
+\newcommand{\Who}[1]{\Pos{54}{489}{500}{\color{teal}\fontsize{9}{11}\selectfont\bfseries Presenter\hspace{5pt}#1}}
+\newcommand{\MintBox}[5]{\fill[mint,draw=mintb] (#1,-#2) rectangle (#1+#3,-#2-#4);}
+\newenvironment{slide}{\newpage\begin{tikzpicture}[remember picture,overlay,x=1bp,y=1bp,shift={(current page.north west)}]}{\end{tikzpicture}}
 \begin{document}
-\begin{frame}\titlepage\end{frame}
-
-\begin{frame}{Question and claim \hfill \who{Both: Umar opens (0:00--0:30)}}
-\textbf{When does early-stopping DFS reduce cycle-detection work vs.\ indegree elimination, preprocessing included?}\medskip
-
-\textbf{Claim (tested):} same adjacency $\Rightarrow$ DFS reads $\le E$ entries $\le$ Kahn's reads. DFS goes \emph{below} $E$ only if a grey edge shows up early --- depends on labelling, not on $V$. Both pay $\Theta(V)$ initialisation.\medskip
-
-\textbf{Counted:} DFS --- every adjacency read (even to visited vertices), stop at first grey edge (Abdul). Kahn --- $E$ indegree-build reads + removal reads, FIFO, cycle $\iff$ removed $<V$ (Umar). Array setup reported separately.\medskip
-
-\textbf{Evidence:} 11 saved inputs (3 families $\times$ $V=30,90,270$, six-vertex example, relabelling challenge), exact edge-read counters, predictions frozen before coding, independent verifier (231 checks, all true).
-\end{frame}
-
-\begin{frame}{Worked example A1\_W06 \hfill \who{Abdul: DFS trace $\bullet$ Umar: Kahn trace}}
-\begin{columns}[T]
-\column{.38\textwidth}
-\begin{tikzpicture}[->,>=stealth,node distance=1.1cm,every node/.style={circle,draw,inner sep=2pt,font=\small}]
-\node (0) at (0,2) {0}; \node (1) at (1.6,2.6) {1}; \node (5) at (3,2) {5};
-\node (2) at (0,0.2) {2}; \node (3) at (1.5,-0.4) {3}; \node (4) at (3,0.2) {4};
-\draw (0)--(1); \draw (0)--(5); \draw (1)--(5); \draw (0)--(2);
-\draw[red] (2)--(1); \draw[red] (2)--(3); \draw[red] (3)--(4); \draw[red] (4)--(2);
-\end{tikzpicture}\\
-{\footnotesize $V=6$, $E=8$; cycle 2$\to$3$\to$4$\to$2; acyclic branch 0,1,5}
-\column{.62\textwidth}
-\textbf{DFS:} 0$\to$1$\to$5 done (black); 0$\to$2; \textbf{2$\to$1 black: no certificate}; 2$\to$3$\to$4; \textbf{4$\to$2 grey: stop}. Edge $0\to5$ never read.\\
-\textbf{Reads = \WdfsEx\ of 8}, entered 6, depth 4.\medskip
-
-\textbf{Kahn:} build \WkahnBuild\ reads; queue [0]; dequeue 0: \WkahnRem\ reads, nothing hits 0; stall, removed $1<6$.\\
-\textbf{Total = \WkahnTot}, peak queue 1.\medskip
-
-Predicted analytically before running: 7 and 8+3=11 --- matched.
-\end{columns}
-\end{frame}
-
-\begin{frame}{Why it is correct \hfill \who{Abdul: grey-edge rule $\bullet$ Umar: stopping criterion}}
-\textbf{Grey-edge rule.} Grey vertices = current recursion path. $u\to v$ with $v$ grey closes a cycle (sound). First cycle vertex $x$ reaches its predecessor while $x$ is still grey (complete). Black $v$ is finished: nothing from $v$ reaches the unfinished $u$ $\Rightarrow$ no cycle.\medskip
-
-\textbf{Kahn.} Removed vertices have all predecessors removed. A cycle's first removed vertex would still have an unremoved predecessor $\Rightarrow$ never removed. If stuck with $S\ne\emptyset$, every vertex in $S$ has a predecessor in $S$ $\Rightarrow$ cycle. So $\text{cycle}\iff\text{removed}<V$.\medskip
-
-Termination: DFS $\le V$ frames, $\le E$ reads; Kahn $\le V$ dequeues, $\le E$ removal reads.
-\end{frame}
-
-\begin{frame}{Costs: early stopping $\neq$ better worst case \hfill \who{Umar}}
-\begin{tabular}{@{}lll@{}}\toprule
- & Time & Space\\\midrule
-DFS & $\Theta(V)$ init $+\ \Theta(V{+}E)$ worst; early stop: $+$ reads before first grey edge & $\Theta(V)$\\
-Kahn & $\Theta(V)$ init $+\ \Theta(E)$ \textbf{mandatory} pass $+\ \Theta(V{+}\text{removed edges})$ & $\Theta(V)$\\\bottomrule
-\end{tabular}\medskip
-
-DFS $\le E \le$ Kahn build $\le$ Kahn total. Kahn cannot stop early: indegrees are known only after \emph{all} $E$ entries are read.\medskip
-
-Constant reads still leave $V$ initialisations: relabelled challenge costs $90+3$ for DFS vs.\ $90+89+86$ for Kahn.
-\end{frame}
-
-\begin{frame}{Results: nine core cases \hfill \who{Umar: families $\bullet$ Abdul: labelling}}
-\centering
-\includegraphics[width=.92\linewidth]{../../report/figures/fig1_edge_reads.pdf}\\[2pt]
-\footnotesize At $V=270$: acyclic DFS \ACYdfs\ vs Kahn \ACYkahn; cycle \CYCdfs\ vs \CYCkahn; late cycle \LATEdfs\ vs \LATEkahn.\\
-All 132 counter values = frozen predictions. Timing (5 runs + median) is secondary: recursion overhead can make Kahn faster at equal reads.
-\end{frame}
-
-\begin{frame}{Challenge: relabel the late cycle to IDs 0,1,2 \hfill \who{Abdul}}
-\begin{columns}[T]
-\column{.5\textwidth}
-\includegraphics[width=\linewidth]{../../report/figures/fig2_challenge.pdf}
-\column{.5\textwidth}
-DFS reads: \LdfsEx\ $\to$ \textbf{\CdfsEx}\\
-Kahn reads: \LkahnTot\ $\to$ \CkahnTot\ (unchanged)\medskip
-
-Same graph, same $V,E$, same Boolean --- only the root order meets the cycle first.\medskip
-
-Over all labellings of the late-cycle structure: min 3, max $E=V{-}1$ (checked exhaustively at $V=8$: 40320 labellings).
-\end{columns}
-\end{frame}
-
-\begin{frame}{Answer \hfill \who{Abdul concludes (4:30--5:00)}}
-\begin{itemize}
-\item DFS never reads more entries than Kahn; Kahn's indegree pass is mandatory preprocessing.
-\item DFS beats $E$ only when the first grey edge appears early (order/labelling), not because $V$ is large.
-\item Late, absent or all-covering cycle: no saving over $E$ (tie on the long cycle, half of Kahn on acyclic input).
-\item Worst case $\Theta(V{+}E)$ both; $\Theta(V)$ setup always.
-\item Limits: 11 deterministic inputs, Python timings on one machine; no claim for random graphs.
-\end{itemize}
-\end{frame}
+% ---------- 1 title
+\newpage
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=1bp,shift={(current page.north west)}]
+\fill[navy] (0,0) rectangle (960,-540);
+\Pos{54}{58}{800}{\color{white}\fontsize{12}{14}\selectfont\bfseries CS5005 Advanced Analysis of Algorithms}
+\Pos{54}{82}{800}{\color{white!80!navy}\fontsize{9.5}{12}\selectfont Course project presentation, Fall 2026}
+\Pos{54}{152}{850}{\color{white}\fontsize{32}{36}\selectfont\bfseries Early stopping in directed cycle detection}
+\Pos{54}{288}{800}{\color{tealL}\fontsize{14}{16}\selectfont\bfseries Group G15\hspace{16pt}Investigation A1}
+\Pos{54}{343}{800}{\color{white}\fontsize{10}{12}\selectfont Student 1\hspace{10pt}Abdul Rehman, 26I-7828}
+\Pos{54}{362}{800}{\color{white}\fontsize{10}{12}\selectfont Student 2\hspace{10pt}Umar Farooq, 26I-7832}
+\Pos{54}{478}{800}{\color{white!80!navy}\fontsize{9}{11}\selectfont Suggested duration\hspace{8pt}5 minutes}
+\end{tikzpicture}
+% ---------- 2
+\begin{slide}
+\Title{Investigation question and main claim}
+\Label{54}{120}{852}{Investigation question}
+\Text{54}{150}{852}{17}{When does early-stopping DFS reduce cycle-detection work compared with indegree elimination (Kahn), after preprocessing is included?}
+\Label{54}{268}{852}{Main claim}
+\Text{54}{298}{852}{17}{On the same adjacency lists DFS never reads more entries than Kahn (DFS $\le E\le$ Kahn), and it reads fewer than $E$ only when a grey edge shows up early in the DFS order. That depends on the labelling of the vertices, not on $V$ alone. Conditions: directed graphs without self-loops, ascending root and neighbour order, FIFO queue.}
+\Who{Abdul Rehman}
+\end{slide}
+% ---------- 3
+\begin{slide}
+\Title{Methods compared}
+\Label{54}{120}{402}{Method 1: Early-stopping DFS}
+\Label{495}{120}{411}{Method 2: Kahn elimination}
+\Text{54}{150}{402}{15.5}{Recursive, white / grey / black. Roots and neighbours in ascending ID. Every adjacency read counts as one edge examination. An edge to a grey vertex is a cycle: stop all work. An edge to a black vertex is not a certificate.}
+\Text{495}{150}{411}{15.5}{Pass 1 builds all indegrees ($E$ reads). A FIFO queue starts with the zero-indegree vertices. Removing a vertex decrements its neighbours, and a neighbour is enqueued when its indegree reaches 0. Cycle exactly when fewer than $V$ vertices were removed.}
+\Label{54}{300}{852}{Operation that drives cost}
+\Text{54}{330}{852}{17}{Kahn must scan all $E$ entries before its first removal and cannot stop early. DFS can stop at the first grey edge, but it still pays $\Theta(V)$ to initialise its colour array.}
+\Who{Abdul Rehman}
+\end{slide}
+% ---------- 4
+\begin{slide}
+\Title{Cost analysis and prediction}
+\Label{54}{120}{852}{Cost analysis}
+\Text{54}{150}{852}{16}{$V$ vertices, $E$ edges, ex = DFS edge reads, $R$ = Kahn removal reads. DFS: $\Theta(V)$ setup plus ex $\le E$ reads, worst case $\Theta(V{+}E)$. Kahn: $\Theta(V)$ setup, $E$ indegree reads, then $R$ removal reads: $\Theta(V{+}E)$ on every input. Space $\Theta(V)$ for both.}
+\Label{54}{268}{852}{Prediction}
+\Text{54}{298}{852}{16}{Kahn total $-$ DFS $=R+(E-\text{ex})$, so DFS $\le E\le$ Kahn. Predicted before coding (DFS vs Kahn edge reads): \texttt{A1\_W06} 7 vs 11; acyclic $2V{-}3$ vs $4V{-}6$; long cycle $V$ vs $V$; late cycle $V{-}1$ vs $2V{-}5$; relabelled challenge ($V{=}90$) 3 vs 175.}
+\Who{Umar Farooq}
+\end{slide}
+% ---------- 5
+\begin{slide}
+\Title{Experimental setup}
+\Label{54}{120}{402}{Inputs and conditions}
+\Label{495}{120}{411}{Comparison controls}
+\Text{54}{150}{402}{15}{11 saved JSON inputs: acyclic chain, one long cycle and late small cycle at $V=30,90,270$; the six-vertex example \texttt{A1\_W06}; the challenge \texttt{A1\_CHAL\_LATE\_090\_RELAB}. Generated by \texttt{code/generate.py} from the GRAPH\_SPEC recipes.}
+\Text{495}{150}{411}{15}{Varied: family, $V$, and the labelling (challenge). Fixed: the same adjacency from \texttt{build\_directed}, ascending orders, the same Python 3.13 run for both methods.}
+\Label{54}{318}{852}{Run procedure}
+\Text{54}{348}{852}{16}{\texttt{run\_experiments.py} loads each input once and builds the adjacency outside measurement. It then runs \texttt{dfs} and \texttt{kahn} for the counters, plus five timed runs and their median (secondary). \texttt{verify.py} checks the outputs afterwards.}
+\Who{Umar Farooq}
+\end{slide}
+% ---------- 6
+\begin{slide}
+\Title{Measurements and correctness}
+\Label{54}{120}{852}{Measurements}
+\Text{54}{150}{852}{15.5}{Edge reads in edges (DFS \texttt{edge\_examinations}; Kahn build, removal, total). Entered, removed and peak queue in vertices; recursion depth in frames; \texttt{state\_init\_entries} in entries; \texttt{time\_ns} in ns (5 runs and median). Counts exclude file I/O, validation and verification; timing includes state initialisation.}
+\Label{54}{288}{852}{Correctness check}
+\Text{54}{318}{852}{15.5}{An independent \texttt{verify.py} (BFS reachability, no DFS or Kahn code) checks each Boolean against the generator's known structure, that both methods agree, and a witness cycle or a topological order: 231 checks, all true. All 132 counter values equal the predictions frozen before coding.}
+\Who{Umar Farooq}
+\end{slide}
+% ---------- 7
+\begin{slide}
+\Title{Main result}
+\MintBox{54}{118}{511}{300}{}
+\Pos{74}{132}{471}{\color{navy}\fontsize{12}{14}\selectfont\bfseries Edge reads (edges): DFS vs Kahn total}
+\Pos{74}{170}{471}{\color{ink}\fontsize{14}{20}\selectfont
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{200pt}rr@{}}
+\textbf{Case} & \textbf{DFS} & \textbf{Kahn}\\\hline
+\texttt{A1\_ACY\_270} & \ACYdfs & \ACYkahn\\
+\texttt{A1\_CYC\_270} & \CYCdfs & \CYCkahn\\
+\texttt{A1\_LATE\_270} & \LATEdfs & \LATEkahn\\
+\texttt{A1\_CHAL\_LATE\_090\_RELAB} & \CdfsEx & \CkahnTot
+\end{tabular}}
+\Label{595}{120}{311}{Cases shown}
+\Text{595}{150}{311}{14.5}{Acyclic, long cycle and late cycle at $V=270$, and the relabelled challenge at $V=90$. DFS edge reads vs Kahn total edge reads.}
+\Label{595}{262}{311}{Measured difference}
+\Text{595}{292}{311}{14.5}{Acyclic: DFS reads half of Kahn (\ACYdfs{} vs \ACYkahn{} edges). Long cycle: tie (\CYCdfs{} vs \CYCkahn). Late cycle: \LATEdfs{} vs \LATEkahn{} edges.}
+\Who{Umar Farooq}
+\end{slide}
+% ---------- 8
+\begin{slide}
+\Title{Results compared with prediction}
+\Label{54}{120}{852}{Prediction check}
+\Text{54}{150}{852}{16}{\texttt{A1\_W06}: predicted and measured DFS 7 reads, 6 entered, depth 4; Kahn 8 + 3 = 11 reads. All 132 counter values match the prediction. DFS $\le E\le$ Kahn held in every case; DFS equals Kahn only on the long cycle (\CYCdfs{} vs \CYCkahn).}
+\Label{54}{288}{852}{Algorithm explanation}
+\Text{54}{318}{852}{16}{Acyclic: no grey edge exists, so DFS reads all $E$ and Kahn reads $2E$. Long cycle: DFS stops only at its last entry and Kahn's pass finds nothing to remove. Late cycle: roots ascend, so DFS crosses the whole chain first and reads $V{-}1$ entries before the cycle.}
+\Who{Abdul Rehman}
+\end{slide}
+% ---------- 9
+\begin{slide}
+\Title{Challenge case}
+\MintBox{54}{118}{511}{300}{}
+\Pos{64}{140}{491}{\centering\includegraphics[width=380bp]{../../report/figures/fig2_challenge.pdf}}
+\Pos{64}{372}{491}{\centering\color{ink}\fontsize{11.5}{14}\selectfont DFS trace: enter 0, $0{\to}1$ white, enter 1, $1{\to}2$ white, enter 2, $2{\to}0$ \textbf{grey}: stop}
+\Label{595}{120}{311}{Condition tested}
+\Text{595}{150}{311}{14.5}{\texttt{A1\_LATE\_090} relabelled so the 3-cycle has IDs 0, 1, 2 (chain $i\to i{+}3$). $V=90$ and $E=89$ are unchanged.}
+\Label{595}{262}{311}{What happened}
+\Text{595}{292}{311}{14.5}{DFS fell from \LdfsEx{} to \CdfsEx{} reads; Kahn stayed at \CkahnTot. Same graph, same answer: only the root order now meets the cycle first. DFS still initialises 90 colours.}
+\Who{Abdul Rehman}
+\end{slide}
+% ---------- 10
+\begin{slide}
+\Title{Conclusion and limitation}
+\Label{54}{120}{852}{Answer to the investigation question}
+\Text{54}{150}{852}{16}{Early-stopping DFS never needs more adjacency reads than indegree elimination. It goes below $E$ only when the first grey edge comes early in DFS order (\LdfsEx{} reads became \CdfsEx{} on one graph), while Kahn's mandatory $E$-read indegree pass cannot stop early. With a late, absent or all-covering cycle DFS gains nothing below $E$. Worst case is $\Theta(V{+}E)$ for both.}
+\Label{54}{318}{852}{Limitation}
+\Text{54}{348}{852}{16}{Only 11 deterministic, structured inputs and Python timings from one machine: no claim for random graphs or other languages.}
+\Who{Umar Farooq}
+\end{slide}
 \end{document}
